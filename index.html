@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MindMate — Self-Care & Support</title>
+  <title>MindMate — Ruang Perawatan Diri & Dukungan</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
@@ -130,7 +130,7 @@
           </div>
           <div>
             <div class="font-display font-bold text-sage-900 text-base leading-tight">MindMate</div>
-            <div class="text-[11px] text-sage-500 font-medium">Your self-care space</div>
+            <div class="text-[11px] text-sage-500 font-medium">Ruang perawatan dirimu</div>
           </div>
         </button>
       </div>
@@ -167,7 +167,7 @@
   <!-- Global In-App Toast Notification -->
   <div id="toast" class="pointer-events-none opacity-0 translate-y-3 transition-all duration-300 fixed bottom-24 md:bottom-8 left-4 right-4 z-50 flex justify-center">
     <div class="bg-sage-900 text-white text-xs font-medium px-4 py-2.5 rounded-2xl shadow-lg flex items-center gap-2 max-w-sm">
-      <span id="toast-text">Saved</span>
+      <span id="toast-text">Tersimpan</span>
     </div>
   </div>
 
@@ -226,18 +226,25 @@
     function moodFaceSvg(level, active = false) {
       const stroke = active ? '#FFFFFF' : '#586A63';
       const mouths = {
-        Low: `<path d="M9 16c.8-1.3 2-2 3-2s2.2.7 3 2"/>`,
-        Tense: `<path d="M9 15.5c1-1 2 1 3 0s2 1 3 0"/>`,
-        Okay: `<line x1="9" y1="15" x2="15" y2="15"/>`,
-        Good: `<path d="M9 14.5c.8 1.2 1.8 1.8 3 1.8s2.2-.6 3-1.8"/>`,
-        Great: `<path d="M8.5 13.8c.8 2 2 3 3.5 3s2.7-1 3.5-3"/>`,
+        Rendah: `<path d="M9 16c.8-1.3 2-2 3-2s2.2.7 3 2"/>`,
+        Tegang: `<path d="M9 15.5c1-1 2 1 3 0s2 1 3 0"/>`,
+        Biasa: `<line x1="9" y1="15" x2="15" y2="15"/>`,
+        Baik: `<path d="M9 14.5c.8 1.2 1.8 1.8 3 1.8s2.2-.6 3-1.8"/>`,
+        Hebat: `<path d="M8.5 13.8c.8 2 2 3 3.5 3s2.7-1 3.5-3"/>`,
       };
       return `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="9.5"/>
         <circle cx="9.2" cy="9.8" r="0.7" fill="${stroke}"/>
         <circle cx="14.8" cy="9.8" r="0.7" fill="${stroke}"/>
-        ${mouths[level] || mouths.Okay}
+        ${mouths[level] || mouths.Biasa}
       </svg>`;
+    }
+
+    /**
+     * Format angka ke mata uang Rupiah (IDR).
+     */
+    function formatRupiah(amount) {
+      return 'Rp' + Number(amount).toLocaleString('id-ID');
     }
 
     /**
@@ -333,79 +340,79 @@
     };
 
     const JOURNAL_PROMPTS = [
-      'What can you put down at the end of today?',
-      'What is one small moment that felt steadying today?',
-      'If you gave yourself permission to slow down, what would change?',
-      'What feels heavier than it needs to right now?'
+      'Hal apa yang bisa kamu lepaskan di penghujung hari ini?',
+      'Momen kecil apa yang membuatmu merasa lebih tenang hari ini?',
+      'Jika kamu mengizinkan diri untuk melambat sejenak, apa yang akan berubah?',
+      'Apa yang terasa terlalu berat untuk dipikul sendirian saat ini?'
     ];
 
     /**
-     * Core application state
+     * Core application state (Bahasa Indonesia)
      */
     function createInitialState() {
       return {
         screen: 'home',
         history: [],
         user: {
-          name: 'Alex Morgan',
+          name: 'Alex Pratama',
           firstName: 'Alex',
-          initials: 'AM',
-          email: 'alex.morgan@example.com',
-          timezone: 'London (GMT+1)',
-          plan: 'Free',
+          initials: 'AP',
+          email: 'alex.pratama@contoh.id',
+          timezone: 'Jakarta (WIB)',
+          plan: 'Gratis',
           billingCycle: 'monthly',
-          goals: ['Feel calmer at work', 'Understand my feelings'],
+          goals: ['Lebih tenang saat bekerja', 'Memahami perasaan diri'],
           dailyMinutes: 5,
           notifSelfCare: true,
           notifEmails: false,
         },
         moodDraft: {
-          mood: 'Tense',
-          topics: ['Work'],
-          note: "A busy morning of meetings. I'd like to take a break before starting the next task."
+          mood: 'Tegang',
+          topics: ['Pekerjaan'],
+          note: 'Pagi yang padat dengan banyak rapat. Aku ingin beristirahat sejenak sebelum melanjutkan tugas berikutnya.'
         },
-        moodHistoryTab: 'Calendar',
+        moodHistoryTab: 'Kalender',
         selectedMoodDay: 13,
         moodLogs: {
-          7: { mood: 'Okay', score: 3, topics: ['Sleep'], note: 'Slower start, steady afternoon.' },
-          8: { mood: 'Good', score: 4, topics: ['Work'], note: 'Wrapped up my tasks early.' },
-          9: { mood: 'Okay', score: 3, topics: ['Health'], note: 'Took a short walk after lunch.' },
-          10: { mood: 'Great', score: 5, topics: ['Relationships'], note: 'Dinner with close friends.' },
-          11: { mood: 'Good', score: 4, topics: ['Sleep'], note: 'Quiet Sunday morning with coffee.' },
-          12: { mood: 'Okay', score: 3, topics: ['Work'], note: 'Finding a little balance on Monday.' },
-          13: { mood: 'Tense', score: 2, topics: ['Work'], note: 'Work · A busy morning of meetings...' },
+          7: { mood: 'Biasa', score: 3, topics: ['Tidur'], note: 'Pagi terasa pelan, sore mulai lebih stabil.' },
+          8: { mood: 'Baik', score: 4, topics: ['Pekerjaan'], note: 'Berhasil menyelesaikan tugas lebih awal.' },
+          9: { mood: 'Biasa', score: 3, topics: ['Kesehatan'], note: 'Sempat jalan kaki sebentar setelah makan siang.' },
+          10: { mood: 'Hebat', score: 5, topics: ['Hubungan'], note: 'Makan malam santai bersama teman dekat.' },
+          11: { mood: 'Baik', score: 4, topics: ['Tidur'], note: 'Minggu pagi yang tenang ditemani secangkir kopi.' },
+          12: { mood: 'Biasa', score: 3, topics: ['Pekerjaan'], note: 'Mencari keseimbangan kecil di hari Senin.' },
+          13: { mood: 'Tegang', score: 2, topics: ['Pekerjaan'], note: 'Pekerjaan · Pagi yang padat dengan banyak rapat...' },
         },
         showJournalSearch: false,
         journalSearch: '',
         journalPromptIndex: 0,
         journalDraft: {
-          title: 'Making room to pause',
-          body: "Today has felt full of meetings and small deadlines. I noticed my shoulders tightening before the afternoon call.\n\nI don't need to finish everything right now. A short walk and a proper lunch would be a kind place to start."
+          title: 'Memberi ruang untuk jeda',
+          body: 'Hari ini terasa penuh dengan rapat dan tenggat waktu kecil. Aku sadar bahuku mulai menegang sebelum panggilan sore nanti.\n\nAku tidak harus menyelesaikan semuanya sekarang juga. Jalan kaki sebentar dan makan siang dengan tenang bisa jadi awal yang baik.'
         },
         journals: [
           {
             id: 'j1',
-            date: 'MON, 12 OCT',
-            title: 'Finding a little balance',
-            body: 'I finished the day with a short walk instead of checking my inbox again.',
-            mood: 'Feeling okay'
+            date: 'SEN, 12 OKT',
+            title: 'Menemukan sedikit keseimbangan',
+            body: 'Aku menutup hari dengan jalan kaki singkat daripada terus memeriksa kotak masuk email.',
+            mood: 'Merasa biasa saja'
           },
           {
             id: 'j2',
-            date: 'SUN, 11 OCT',
-            title: 'A slower kind of Sunday',
-            body: "Coffee with a friend reminded me that rest doesn't have to be productive.",
-            mood: 'Feeling good'
+            date: 'MIN, 11 OKT',
+            title: 'Hari Minggu yang lebih santai',
+            body: 'Ngopi bersama teman mengingatkanku bahwa istirahat tidak harus selalu terasa produktif.',
+            mood: 'Merasa baik'
           },
           {
             id: 'j3',
-            date: 'SAT, 10 OCT',
-            title: "Things I'm grateful for",
-            body: 'A morning without an alarm. A good book. Time to just be.',
-            mood: 'Feeling great'
+            date: 'SAB, 10 OKT',
+            title: 'Hal-hal yang kusyukuri',
+            body: 'Pagi tanpa alarm. Buku bacaan yang bagus. Waktu luang untuk sekadar bernapas.',
+            mood: 'Merasa hebat'
           }
         ],
-        relaxFilter: 'All',
+        relaxFilter: 'Semua',
         breathing: {
           running: true,
           secondsLeft: 120,
@@ -413,171 +420,171 @@
           phaseElapsed: 0
         },
         eduSearch: '',
-        eduTopic: 'For you',
+        eduTopic: 'Untukmu',
         selectedArticleId: 'leave-work',
         savedArticleIds: ['leave-work', 'break-reward', 'gentle-boundary'],
         articles: [
           {
             id: 'leave-work',
-            category: 'Work stress',
-            readTime: '4 min read',
-            date: '13 Oct 2026',
-            title: 'Leave work at work',
-            subtitle: 'A small closing ritual for a calmer evening.',
-            intro: "When your desk is also your dining table, switching off can take a little intention. A closing ritual can create a gentle line between work and the rest of your day.",
+            category: 'Stres kerja',
+            readTime: '4 mnt baca',
+            date: '13 Okt 2026',
+            title: 'Tinggalkan pekerjaan di meja kerja',
+            subtitle: 'Ritual penutup sederhana untuk malam yang lebih tenang.',
+            intro: 'Saat meja kerjamu juga berada di rumah, berhenti memikirkan pekerjaan membutuhkan sedikit niat. Ritual penutup dapat membantu membuat batas yang lembut antara jam kerja dan waktu istirahatmu.',
             sections: [
-              { heading: '1. Leave yourself a starting point', body: "Write down one thing to begin with tomorrow. You're not solving it tonight; you're giving your future self a place to start." },
-              { heading: '2. Make a small physical shift', body: 'Close the laptop, put your notebook away, or change your clothes. If you can, take a short walk. Even a different seat can mark the transition.' },
-              { heading: '3. Choose one boundary', body: 'Try muting work notifications for an hour. If your role needs you to be available, agree on what is urgent and when you can realistically respond.' },
+              { heading: '1. Siapkan titik awal untuk besok', body: 'Tuliskan satu hal kecil yang akan kamu mulai besok pagi. Kamu tidak sedang menyelesaikannya malam ini; kamu hanya memudahkan dirimu esok hari.' },
+              { heading: '2. Lakukan perubahan fisik sederhana', body: 'Tutup laptop, rapikan buku catatan, atau ganti pakaianmu. Jika memungkinkan, berjalanlah sebentar. Sekadar pindah tempat duduk pun bisa memberi sinyal transisi.' },
+              { heading: '3. Pilih satu batasan kecil', body: 'Coba senyapkan notifikasi kerja selama satu jam. Jika pekerjaanmu menuntut kesiagaan, sepakati hal apa yang benar-benar mendesak dan kapan kamu bisa membalas.' },
             ],
-            tryTonight: 'Finish this sentence: "For today, I\'ve done enough because..." There\'s no perfect answer.'
+            tryTonight: 'Lengkapi kalimat ini: "Untuk hari ini, usahaku sudah cukup karena..." Tidak ada jawaban benar atau salah.'
           },
           {
             id: 'break-reward',
-            category: 'Self-care',
-            readTime: '3 min read',
-            date: '12 Oct 2026',
-            title: 'A break is not a reward',
-            subtitle: 'Why stepping away helps you stay steady.',
-            intro: 'Many of us treat rest as something we have to earn after clearing the whole list. Yet short pauses are what make thoughtful work sustainable.',
+            category: 'Perawatan diri',
+            readTime: '3 mnt baca',
+            date: '12 Okt 2026',
+            title: 'Istirahat bukanlah hadiah',
+            subtitle: 'Mengapa mengambil jeda membantumu tetap stabil.',
+            intro: 'Banyak dari kita menganggap istirahat sebagai sesuatu yang baru boleh diambil setelah semua daftar tugas selesai. Padahal, jeda singkat justru menjaga pikiran tetap jernih dan berkelanjutan.',
             sections: [
-              { heading: '1. Notice the early signs', body: 'A tight jaw, rereading the same sentence, or hopping between tabs are gentle cues that your mind needs air.' },
-              { heading: '2. Keep it small and screen-free', body: 'Look out a window for two minutes, stretch your shoulders, or make a glass of water without checking your phone.' },
-              { heading: '3. Return without guilt', body: 'A five-minute reset is part of your rhythm, not time lost.' }
+              { heading: '1. Kenali tanda awalnya', body: 'Rahang yang tegang, membaca ulang kalimat yang sama, atau berpindah-pindah tab tanpa fokus adalah sinyal lembut bahwa pikiranmu butuh udara segar.' },
+              { heading: '2. Jeda singkat tanpa layar', body: 'Pandang ke luar jendela selama dua menit, regangkan bahu, atau ambil segelas air tanpa mengecek ponsel.' },
+              { heading: '3. Kembali tanpa rasa bersalah', body: 'Jeda lima menit adalah bagian dari ritme kerja yang sehat, bukan waktu yang terbuang.' }
             ],
-            tryTonight: 'Pick one recurring time tomorrow—like 12:30 PM—to step away for five quiet minutes.'
+            tryTonight: 'Pilih satu jadwal rutin besok—misalnya pukul 12.30—untuk menepi sejenak selama lima menit tanpa layar.'
           },
           {
             id: 'gentle-boundary',
-            category: 'Boundaries',
-            readTime: '5 min read',
-            date: '11 Oct 2026',
-            title: 'How to set a gentle boundary',
-            subtitle: 'Clear, kind phrases for busy weeks.',
-            intro: 'Boundaries do not have to sound rigid or confrontational. Often, the calmest boundary is simply naming what is realistic.',
+            category: 'Batasan diri',
+            readTime: '5 mnt baca',
+            date: '11 Okt 2026',
+            title: 'Cara membuat batasan dengan lembut',
+            subtitle: 'Kalimat yang jelas dan sopan untuk minggu yang sibuk.',
+            intro: 'Membuat batasan tidak harus terdengar kaku atau konfrontatif. Sering kali, batasan yang paling tenang adalah menyampaikan dengan jujur apa yang realistis dilakukan.',
             sections: [
-              { heading: '1. Lead with clarity, not apology', body: 'Instead of over-explaining, try: "I can take a proper look at this first thing tomorrow morning."' },
-              { heading: '2. Offer one clear alternative', body: 'When declining a meeting or late task, sharing when you can respond helps everyone relax.' },
-              { heading: '3. Let discomfort pass', body: 'Feeling slightly uneasy at first is normal—it simply means you are practicing a new habit.' }
+              { heading: '1. Sampaikan dengan jelas, tanpa berlebihan meminta maaf', body: 'Daripada memberi alasan panjang, coba katakan: "Aku bisa meninjau hal ini dengan fokus besok pagi."' },
+              { heading: '2. Tawarkan satu alternatif waktu', body: 'Saat menolak rapat mendadak atau tugas di luar jam kerja, menyebutkan kapan kamu bisa merespons akan membuat semua pihak lebih tenang.' },
+              { heading: '3. Biarkan rasa canggung berlalu', body: 'Merasa sedikit tidak enak di awal itu wajar—artinya kamu sedang melatih kebiasaan baru yang sehat.' }
             ],
-            tryTonight: 'Write down one small request you can answer tomorrow rather than tonight.'
+            tryTonight: 'Catat satu permintaan kecil yang bisa kamu tanggapi besok pagi, bukan malam ini.'
           },
           {
             id: 'softer-sleep',
-            category: 'Sleep',
-            readTime: '4 min read',
-            date: '09 Oct 2026',
-            title: 'A softer landing before sleep',
-            subtitle: 'Unwinding a busy mind in the final 30 minutes.',
-            intro: 'Sleep rarely arrives on command after a high-speed evening. Giving yourself a low-light buffer helps signal safety and rest.',
+            category: 'Tidur',
+            readTime: '4 mnt baca',
+            date: '09 Okt 2026',
+            title: 'Transisi lebih tenang sebelum tidur',
+            subtitle: 'Menenangkan pikiran yang ramai dalam 30 menit terakhir.',
+            intro: 'Rasa kantuk jarang datang seketika setelah malam yang serba cepat. Memberi ruang dengan pencahayaan redup membantu tubuh menangkap sinyal aman untuk beristirahat.',
             sections: [
-              { heading: '1. Dim the room early', body: 'Warm lamps and lower screen brightness gently nudge your natural sleep rhythm.' },
-              { heading: '2. Park tomorrow’s thoughts', body: 'Keep a brief note nearby so swirling reminders live on paper instead of your pillow.' },
-              { heading: '3. Focus on comfort, not perfection', body: 'Even quiet rest with closed eyes restores your nervous system.' }
+              { heading: '1. Redupkan lampu lebih awal', body: 'Lampu hangat dan layar yang lebih redup membantu ritme tidur alami tubuhmu bekerja lebih baik.' },
+              { heading: '2. Simpan pikiran untuk esok di catatan', body: 'Tulis hal-hal yang terlintas di buku kecil agar pikiran itu berada di kertas, bukan berputar di kepalamu.' },
+              { heading: '3. Utamakan rasa nyaman', body: 'Sekadar berbaring tenang dengan mata terpejam tetap membantu sistem sarafmu pulih.' }
             ],
-            tryTonight: 'Place your phone across the room 20 minutes earlier than usual.'
+            tryTonight: 'Letakkan ponsel sedikit lebih jauh dari tempat tidur 20 menit lebih awal dari biasanya.'
           }
         ],
         reminders: [
-          { id: 'r1', name: 'Take a screen break', time: '12:30', labelTime: '12:30 PM', detail: 'Mon–Fri · 5 minutes', days: ['M','T','W','T2','F'], enabled: true },
-          { id: 'r2', name: 'Daily reflection', time: '20:30', labelTime: '8:30 PM', detail: 'Every day', days: ['M','T','W','T2','F','S','S2'], enabled: true },
-          { id: 'r3', name: 'End-of-work breathing', time: '17:30', labelTime: '5:30 PM', detail: 'Mon–Fri · 2 minutes', days: ['M','T','W','T2','F'], enabled: false },
+          { id: 'r1', name: 'Jeda dari layar', time: '12:30', labelTime: '12.30', detail: 'Sen–Jum · 5 menit', days: ['Sen','Sel','Rab','Kam','Jum'], enabled: true },
+          { id: 'r2', name: 'Refleksi harian', time: '20:30', labelTime: '20.30', detail: 'Setiap hari', days: ['Sen','Sel','Rab','Kam','Jum','Sab','Min'], enabled: true },
+          { id: 'r3', name: 'Latihan napas selesai kerja', time: '17:30', labelTime: '17.30', detail: 'Sen–Jum · 2 menit', days: ['Sen','Sel','Rab','Kam','Jum'], enabled: false },
         ],
         editingReminderId: 'r1',
         profSearch: '',
-        profFilter: 'All',
+        profFilter: 'Semua',
         selectedProfId: 'maya',
         professionals: [
           {
             id: 'maya',
-            name: 'Dr Maya Chen',
-            role: 'Psychologist',
-            category: 'Psychologists',
-            degree: 'PhD in Clinical Psychology',
-            experience: '8 years of practice · CBT-informed approach',
-            languages: 'English · Voice or video',
-            duration: '50-minute sessions',
-            fee: 85,
-            tags: ['Work stress', 'Burnout', 'Boundaries', 'Life transitions'],
-            nextSlot: 'Thu, 15 Oct · 6:30 PM · GMT+1',
-            nextDateShort: 'Thu, 15 Oct',
-            quote: "I offer a collaborative space to explore work pressure and everyday challenges. We can start with what feels most manageable for you, without needing to have it all figured out.",
-            initials: 'MC',
+            name: 'dr. Maya Kusuma, M.Psi.',
+            role: 'Psikolog Klinis',
+            category: 'Psikolog',
+            degree: 'Magister Psikologi Klinis',
+            experience: '8 tahun praktik · Pendekatan berbasis CBT',
+            languages: 'Bahasa Indonesia · Suara atau video',
+            duration: 'Sesi 50 menit',
+            fee: 175000,
+            tags: ['Stres kerja', 'Kelelahan mental', 'Batasan diri', 'Transisi hidup'],
+            nextSlot: 'Kam, 15 Okt · 18.30 WIB',
+            nextDateShort: 'Kam, 15 Okt',
+            quote: 'Saya menyediakan ruang kolaboratif untuk mengurai tekanan kerja dan tantangan sehari-hari. Kita bisa mulai dari hal yang paling mudah dihadapi, tanpa kamu harus langsung menemukan semua jawabannya.',
+            initials: 'MK',
             bg: '#E3EBE6',
             accent: '#2E604E'
           },
           {
             id: 'oliver',
-            name: 'Dr Oliver Reed',
-            role: 'Psychiatrist',
-            category: 'Psychiatrists',
-            degree: 'MD · MRCPsych',
-            experience: '11 years of practice · Integrative care',
-            languages: 'English · Video sessions',
-            duration: '50-minute sessions',
-            fee: 120,
-            tags: ['Anxiety concerns', 'Sleep', 'Work stress'],
-            nextSlot: 'Fri, 16 Oct · 3:00 PM · GMT+1',
-            nextDateShort: 'Fri, 16 Oct',
-            quote: "Together we look at the full picture of your sleep, energy, and stress load—taking clear, unhurried steps tailored to your daily life.",
-            initials: 'OR',
+            name: 'dr. Reza Mahendra, Sp.KJ',
+            role: 'Psikiater',
+            category: 'Psikiater',
+            degree: 'Dokter Spesialis Kedokteran Jiwa',
+            experience: '11 tahun praktik · Perawatan integratif',
+            languages: 'Bahasa Indonesia · Sesi video',
+            duration: 'Sesi 50 menit',
+            fee: 250000,
+            tags: ['Kecemasan', 'Kualitas tidur', 'Stres kerja'],
+            nextSlot: 'Jum, 16 Okt · 15.00 WIB',
+            nextDateShort: 'Jum, 16 Okt',
+            quote: 'Bersama-sama kita melihat gambaran utuh dari pola tidur, energi, dan beban stresmu—lalu menyusun langkah yang jelas dan tenang sesuai keseharianmu.',
+            initials: 'RM',
             bg: '#EAE7E0',
             accent: '#5B4C3B'
           },
           {
             id: 'samira',
-            name: 'Dr Samira Patel',
-            role: 'Psychologist',
-            category: 'Psychologists',
-            degree: 'DClinPsy · Clinical Psychology',
-            experience: '6 years of practice · ACT & Mindfulness',
-            languages: 'English · Voice or video',
-            duration: '50-minute sessions',
-            fee: 90,
-            tags: ['Life transitions', 'Confidence', 'Stress'],
-            nextSlot: 'Fri, 16 Oct · 11:00 AM · GMT+1',
-            nextDateShort: 'Fri, 16 Oct',
-            quote: "My focus is helping you build steadiness during seasons of change, using grounded reflection and practical tools you can carry into everyday moments.",
+            name: 'Samira Putri, M.Psi.',
+            role: 'Psikolog Klinis',
+            category: 'Psikolog',
+            degree: 'Magister Psikologi Klinis',
+            experience: '6 tahun praktik · ACT & Mindfulness',
+            languages: 'Bahasa Indonesia · Suara atau video',
+            duration: 'Sesi 50 menit',
+            fee: 185000,
+            tags: ['Transisi hidup', 'Kepercayaan diri', 'Stres'],
+            nextSlot: 'Jum, 16 Okt · 11.00 WIB',
+            nextDateShort: 'Jum, 16 Okt',
+            quote: 'Fokus saya adalah membantumu membangun ketenangan di masa perubahan, dengan refleksi membumi dan latihan praktis yang mudah diterapkan setiap hari.',
             initials: 'SP',
             bg: '#E5ECF2',
             accent: '#35546B'
           }
         ],
         bookingDraft: {
-          format: 'Video call',
-          day: 'Thu 15',
-          dayFull: 'Thu, 15 Oct 2026',
-          time: '6:30 PM',
-          timeRange: '6:30–7:20 PM',
+          format: 'Panggilan video',
+          day: 'Kam 15',
+          dayFull: 'Kam, 15 Okt 2026',
+          time: '18.30',
+          timeRange: '18.30–19.20 WIB',
           shareMood: false,
           agreed: false,
         },
-        appointmentsTab: 'Upcoming',
+        appointmentsTab: 'Mendatang',
         appointments: [
           {
             id: 'apt1',
             profId: 'maya',
-            profName: 'Dr Maya Chen',
-            profRole: 'Psychologist',
-            date: 'Thu, 15 Oct',
-            timeRange: '6:30–7:20 PM',
-            joinAt: 'Thu at 6:20 PM',
-            format: 'Video call',
-            fee: 85,
-            status: 'Confirmed',
+            profName: 'dr. Maya Kusuma, M.Psi.',
+            profRole: 'Psikolog Klinis',
+            date: 'Kam, 15 Okt',
+            timeRange: '18.30–19.20 WIB',
+            joinAt: 'Kam pukul 18.20 WIB',
+            format: 'Panggilan video',
+            fee: 175000,
+            status: 'Terkonfirmasi',
             shareMood: false,
             past: false
           },
           {
             id: 'apt0',
             profId: 'maya',
-            profName: 'Dr Maya Chen',
-            profRole: 'Psychologist',
-            date: 'Thu, 8 Oct',
-            timeRange: '6:30 PM',
+            profName: 'dr. Maya Kusuma, M.Psi.',
+            profRole: 'Psikolog Klinis',
+            date: 'Kam, 8 Okt',
+            timeRange: '18.30 WIB',
             format: 'Video',
-            fee: 85,
-            status: 'Completed',
+            fee: 175000,
+            status: 'Selesai',
             shareMood: false,
             past: true
           }
@@ -661,9 +668,9 @@
       ta.select();
       try {
         document.execCommand('copy');
-        showToast('Copied to clipboard');
+        showToast('Berhasil disalin ke papan klip');
       } catch (e) {
-        showToast('Could not copy automatically');
+        showToast('Tidak dapat menyalin otomatis');
       }
       document.body.removeChild(ta);
     }
@@ -700,7 +707,7 @@
         } else {
           state.breathing.running = false;
           stopBreathingTimer();
-          showToast('2-minute reset complete. Well done.');
+          showToast('Sesi jeda 2 menit selesai. Bagus sekali.');
         }
         state.breathing.phaseElapsed += 1;
         const limit = state.breathing.phase === 'inhale' ? 4 : 6;
@@ -747,8 +754,8 @@
       const isInhale = state.breathing.phase === 'inhale';
       orb.classList.toggle('inhale', isInhale && state.breathing.running);
       orb.classList.toggle('exhale', !isInhale && state.breathing.running);
-      if (title) title.textContent = isInhale ? 'Breathe in' : 'Breathe out';
-      if (sub) sub.textContent = isInhale ? 'Slowly · 4 seconds' : 'Gently · 6 seconds';
+      if (title) title.textContent = isInhale ? 'Tarik napas' : 'Hembuskan';
+      if (sub) sub.textContent = isInhale ? 'Pelan · 4 detik' : 'Lembut · 6 detik';
       if (clock) clock.textContent = formatMMSS(state.breathing.secondsLeft);
       if (pillIn && pillOut) {
         pillIn.className = isInhale
@@ -761,167 +768,167 @@
     }
 
     // =========================================================================
-    // APPLICATION SCREENS
+    // APPLICATION SCREENS (BAHASA INDONESIA)
     // =========================================================================
 
     const Screens = {
 
-      // WELCOME
+      // SELAMAT DATANG
       welcome() {
         return `
           <div class="screen-enter md:bg-white md:p-8 md:rounded-3xl md:border md:border-sage-200/70 md:shadow-sm max-w-md mx-auto">
-            <p class="text-[10px] font-semibold tracking-[0.12em] text-sage-600 uppercase">MindMate / Start Here</p>
-            <h1 class="mt-1.5 text-[26px] leading-tight font-bold text-sage-900">A little space for yourself.</h1>
+            <p class="text-[10px] font-semibold tracking-[0.12em] text-sage-600 uppercase">MindMate / Mulai Di Sini</p>
+            <h1 class="mt-1.5 text-[26px] leading-tight font-bold text-sage-900">Ruang tenang untuk dirimu sendiri.</h1>
 
             <div class="mt-5 overflow-hidden rounded-2xl shadow-sm border border-sage-200/60">
               ${Artworks.welcomeSunlit}
             </div>
 
             <p class="mt-4 text-sm leading-relaxed text-slate-600">
-              Make room for how you feel, even on your busiest days.
+              Beri ruang bagi perasaanmu, bahkan di tengah hari yang paling sibuk.
             </p>
 
             <div class="mt-3.5 flex items-center gap-4 text-xs font-medium text-sage-700">
-              <span class="flex items-center gap-1.5"><span class="text-sage-600">${Icons.check}</span> Small daily steps</span>
-              <span class="flex items-center gap-1.5"><span class="text-sage-600">${Icons.check}</span> At your own pace</span>
+              <span class="flex items-center gap-1.5"><span class="text-sage-600">${Icons.check}</span> Langkah kecil harian</span>
+              <span class="flex items-center gap-1.5"><span class="text-sage-600">${Icons.check}</span> Sesuai ritmemu</span>
             </div>
 
             <div class="mt-6 space-y-2.5">
               <button onclick="navigate('signup')" class="w-full py-3.5 px-4 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm shadow-sm transition">
-                → Get started
+                → Mulai sekarang
               </button>
               <button onclick="navigate('login')" class="w-full py-3 px-4 rounded-2xl bg-white hover:bg-sage-50 text-sage-800 font-semibold text-sm border border-sage-200/80 transition">
-                I already have an account
+                Saya sudah punya akun
               </button>
             </div>
 
             <p class="mt-6 text-center text-[11px] leading-relaxed text-slate-400 px-3">
-              MindMate supports self-care and is not a substitute for professional help.
+              MindMate mendukung perawatan diri dan bukan pengganti layanan medis atau bantuan profesional darurat.
             </p>
           </div>
         `;
       },
 
-      // SIGN UP
+      // DAFTAR AKUN
       signup() {
         return `
           <div class="screen-enter md:bg-white md:p-8 md:rounded-3xl md:border md:border-sage-200/70 md:shadow-sm max-w-md mx-auto">
             <button onclick="navigate('welcome')" class="inline-flex items-center gap-1 text-[10px] font-semibold tracking-[0.1em] text-sage-600 uppercase">
-              ${Icons.back} <span>MindMate / Create Account</span>
+              ${Icons.back} <span>MindMate / Buat Akun</span>
             </button>
-            <h1 class="mt-1.5 text-[24px] font-bold text-sage-900">Your space starts here.</h1>
-            <p class="mt-1 text-xs text-slate-500 leading-relaxed">A few details to get started. Share only what feels comfortable.</p>
+            <h1 class="mt-1.5 text-[24px] font-bold text-sage-900">Ruangmu dimulai di sini.</h1>
+            <p class="mt-1 text-xs text-slate-500 leading-relaxed">Beberapa detail singkat untuk memulai. Bagikan hanya yang terasa nyaman bagimu.</p>
 
             <form onsubmit="event.preventDefault(); submitSignup();" class="mt-5 space-y-3.5">
               <div>
-                <label class="block text-xs font-semibold text-sage-900 mb-1">Your name</label>
+                <label class="block text-xs font-semibold text-sage-900 mb-1">Nama lengkap</label>
                 <input id="signup-name" type="text" value="${state.user.name}" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sage-200 text-sm text-sage-900 focus:outline-none focus:border-sage-600" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-sage-900 mb-1">Email address</label>
+                <label class="block text-xs font-semibold text-sage-900 mb-1">Alamat email</label>
                 <input id="signup-email" type="email" value="${state.user.email}" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sage-200 text-sm text-sage-900 focus:outline-none focus:border-sage-600" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-sage-900 mb-1">Password</label>
+                <label class="block text-xs font-semibold text-sage-900 mb-1">Kata sandi</label>
                 <div class="relative">
                   <input id="signup-pass" type="password" value="mindmate-calm-2026" class="w-full px-3.5 py-2.5 pr-10 rounded-xl bg-white border border-sage-200 text-sm text-sage-900 focus:outline-none focus:border-sage-600" />
                   <button type="button" onclick="togglePassField('signup-pass')" class="absolute right-3 top-2.5 text-slate-400 hover:text-sage-700">${Icons.eye}</button>
                 </div>
-                <p class="mt-1 text-[11px] text-slate-400">Use at least 12 characters.</p>
+                <p class="mt-1 text-[11px] text-slate-400">Gunakan minimal 12 karakter.</p>
               </div>
 
               <div class="space-y-2 pt-1">
                 <label class="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer">
                   <input type="checkbox" checked class="mt-0.5 rounded border-sage-300 accent-sage-600" />
-                  <span>I agree to the <span class="underline text-sage-700">Terms of Use</span> and have read the <span class="underline text-sage-700">Privacy Notice</span>.</span>
+                  <span>Saya menyetujui <span class="underline text-sage-700">Ketentuan Penggunaan</span> dan telah membaca <span class="underline text-sage-700">Kebijakan Privasi</span>.</span>
                 </label>
                 <label class="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer">
                   <input type="checkbox" class="mt-0.5 rounded border-sage-300 accent-sage-600" />
-                  <span>Send me occasional self-care emails. Optional, unsubscribe anytime.</span>
+                  <span>Kirimi saya email tips perawatan diri sesekali. Opsional, bisa berhenti kapan saja.</span>
                 </label>
               </div>
 
               <button type="submit" class="w-full mt-2 py-3.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm shadow-sm transition">
-                Create account
+                Buat akun
               </button>
             </form>
 
             <p class="mt-4 text-center text-xs text-slate-500">
-              Already a member? <button onclick="navigate('login')" class="font-semibold text-sage-700 underline">Log in</button>
+              Sudah punya akun? <button onclick="navigate('login')" class="font-semibold text-sage-700 underline">Masuk</button>
             </p>
 
             <div class="mt-4 p-3 rounded-2xl bg-sage-100/80 text-xs text-sage-800 leading-relaxed">
-              Mood and journal sharing are off by default. You can review your choices in Privacy.
+              Berbagi catatan suasana hati dan jurnal nonaktif secara bawaan. Kamu bisa mengaturnya kapan saja di menu Privasi.
             </div>
           </div>
         `;
       },
 
-      // LOGIN
+      // MASUK
       login() {
         return `
           <div class="screen-enter md:bg-white md:p-8 md:rounded-3xl md:border md:border-sage-200/70 md:shadow-sm max-w-md mx-auto">
             <button onclick="navigate('welcome')" class="inline-flex items-center gap-1 text-[10px] font-semibold tracking-[0.1em] text-sage-600 uppercase">
-              ${Icons.back} <span>MindMate / Log In</span>
+              ${Icons.back} <span>MindMate / Masuk</span>
             </button>
-            <h1 class="mt-1.5 text-[24px] font-bold text-sage-900">Good to see you again.</h1>
+            <h1 class="mt-1.5 text-[24px] font-bold text-sage-900">Senang bertemu lagi.</h1>
 
             <div class="mt-4 p-4 rounded-2xl bg-sage-100/90 border border-sage-200/50">
               <div class="text-sage-700 mb-1.5">${Icons.sprout}</div>
               <p class="text-xs text-sage-900 leading-relaxed">
-                You don't have to do it all today. One small step is enough.
+                Kamu tidak harus menyelesaikan semuanya hari ini. Satu langkah kecil sudah cukup.
               </p>
             </div>
 
-            <form onsubmit="event.preventDefault(); navigate('home'); showToast('Welcome back, ${state.user.firstName}');" class="mt-5 space-y-3.5">
+            <form onsubmit="event.preventDefault(); navigate('home'); showToast('Selamat datang kembali, ${state.user.firstName}');" class="mt-5 space-y-3.5">
               <div>
-                <label class="block text-xs font-semibold text-sage-900 mb-1">Email address</label>
+                <label class="block text-xs font-semibold text-sage-900 mb-1">Alamat email</label>
                 <input type="email" value="${state.user.email}" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sage-200 text-sm text-sage-900 focus:outline-none focus:border-sage-600" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-sage-900 mb-1">Password</label>
+                <label class="block text-xs font-semibold text-sage-900 mb-1">Kata sandi</label>
                 <div class="relative">
                   <input id="login-pass" type="password" value="mindmate-calm-2026" class="w-full px-3.5 py-2.5 pr-10 rounded-xl bg-white border border-sage-200 text-sm text-sage-900 focus:outline-none focus:border-sage-600" />
                   <button type="button" onclick="togglePassField('login-pass')" class="absolute right-3 top-2.5 text-slate-400 hover:text-sage-700">${Icons.eye}</button>
                 </div>
-                <button type="button" onclick="showToast('Reset link sent to ${state.user.email}')" class="mt-1.5 text-xs font-medium text-sage-600 hover:underline">
-                  Forgot password? Send a reset link
+                <button type="button" onclick="showToast('Tautan atur ulang sandi dikirim ke ${state.user.email}')" class="mt-1.5 text-xs font-medium text-sage-600 hover:underline">
+                  Lupa kata sandi? Kirim tautan atur ulang
                 </button>
               </div>
 
               <button type="submit" class="w-full py-3.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm shadow-sm transition">
-                Log in
+                Masuk
               </button>
             </form>
 
             <div class="mt-5 text-center">
-              <p class="text-xs text-slate-500 mb-2">New to MindMate?</p>
+              <p class="text-xs text-slate-500 mb-2">Baru di MindMate?</p>
               <button onclick="navigate('signup')" class="w-full py-3 rounded-2xl bg-white hover:bg-sage-50 text-sage-800 font-semibold text-sm border border-sage-200 transition">
-                Create an account
+                Buat akun baru
               </button>
             </div>
 
             <p class="mt-5 text-center text-[11px] text-slate-400">
-              Your check-ins and reflections are yours to share, or keep to yourself.
+              Catatan perasaan dan refleksimu sepenuhnya milikmu—bebas dibagikan atau disimpan sendiri.
             </p>
           </div>
         `;
       },
 
-      // SELF-CARE GOALS
+      // TUJUAN PERAWATAN DIRI
       goals() {
         const goalOptions = [
-          { title: 'Feel calmer at work', sub: 'Small resets between busy moments', icon: Icons.relax },
-          { title: 'Understand my feelings', sub: 'Check in and notice your patterns', icon: Icons.mood },
-          { title: 'Build a reflection habit', sub: 'Make a little room for journaling', icon: Icons.journal },
-          { title: 'Find professional support', sub: 'Explore help, without pressure', icon: Icons.heartHand },
+          { title: 'Lebih tenang saat bekerja', sub: 'Jeda singkat di sela momen sibuk', icon: Icons.relax },
+          { title: 'Memahami perasaan diri', sub: 'Catat suasana hati dan kenali polanya', icon: Icons.mood },
+          { title: 'Membangun kebiasaan refleksi', sub: 'Sediakan ruang kecil untuk menulis jurnal', icon: Icons.journal },
+          { title: 'Mencari dukungan profesional', sub: 'Jelajahi bantuan ahli tanpa tekanan', icon: Icons.heartHand },
         ];
         return `
           <div class="screen-enter md:bg-white md:p-8 md:rounded-3xl md:border md:border-sage-200/70 md:shadow-sm max-w-md mx-auto">
             <button onclick="goBack('home')" class="inline-flex items-center gap-1 text-[10px] font-semibold tracking-[0.1em] text-sage-600 uppercase">
-              ${Icons.back} <span>MindMate / Make It Yours</span>
+              ${Icons.back} <span>MindMate / Sesuaikan Ruangmu</span>
             </button>
-            <h1 class="mt-1.5 text-[24px] font-bold text-sage-900">What would help you?</h1>
+            <h1 class="mt-1.5 text-[24px] font-bold text-sage-900">Apa yang bisa membantumu?</h1>
 
             <div class="mt-3 grid grid-cols-3 gap-1.5">
               <div class="h-1 rounded-full bg-sage-600"></div>
@@ -929,7 +936,7 @@
               <div class="h-1 rounded-full bg-sage-200"></div>
             </div>
 
-            <p class="mt-3 text-xs text-slate-500">Choose what matters to you. You can change these anytime.</p>
+            <p class="mt-3 text-xs text-slate-500">Pilih hal yang penting bagimu saat ini. Kamu bisa mengubahnya kapan saja.</p>
 
             <div class="mt-4 space-y-2.5">
               ${goalOptions.map(g => {
@@ -952,50 +959,50 @@
             </div>
 
             <div class="mt-5">
-              <div class="text-xs font-semibold text-sage-900 mb-2">A little time for you</div>
+              <div class="text-xs font-semibold text-sage-900 mb-2">Waktu luang untuk dirimu</div>
               <div class="flex gap-2">
                 ${[2, 5, 10].map(m => `
                   <button onclick="state.user.dailyMinutes=${m}; render();" class="px-4 py-1.5 rounded-full text-xs font-medium transition ${state.user.dailyMinutes === m ? 'bg-sage-600 text-white' : 'bg-white border border-sage-200 text-sage-700'}">
-                    ${m} minutes
+                    ${m} menit
                   </button>
                 `).join('')}
               </div>
             </div>
 
-            <button onclick="navigate('home'); showToast('Your self-care space is ready');" class="w-full mt-5 py-3.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm shadow-sm transition">
-              Build my self-care space
+            <button onclick="navigate('home'); showToast('Ruang perawatan dirimu siap digunakan');" class="w-full mt-5 py-3.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm shadow-sm transition">
+              Siapkan ruangku
             </button>
             <button onclick="navigate('home')" class="w-full mt-2 py-2 text-xs font-medium text-slate-500 hover:text-sage-700">
-              Skip for now
+              Lewati dulu
             </button>
           </div>
         `;
       },
 
-      // HOME
+      // BERANDA
       home() {
-        const moods = ['Low', 'Tense', 'Okay', 'Good', 'Great'];
+        const moods = ['Rendah', 'Tegang', 'Biasa', 'Baik', 'Hebat'];
         const todayMood = state.moodLogs[13]?.mood || null;
         return `
           <div class="screen-enter space-y-5">
             <div class="flex items-start justify-between">
               <div>
-                <p class="text-[10.5px] font-semibold tracking-[0.12em] text-sage-600 uppercase">Tuesday, 13 October</p>
-                <h1 class="mt-0.5 text-[26px] font-bold text-sage-900 leading-tight">Good morning, ${state.user.firstName}.</h1>
-                <p class="mt-1 text-xs text-slate-500">A fresh day. Let's take it one step at a time.</p>
+                <p class="text-[10.5px] font-semibold tracking-[0.12em] text-sage-600 uppercase">Selasa, 13 Oktober</p>
+                <h1 class="mt-0.5 text-[26px] font-bold text-sage-900 leading-tight">Selamat pagi, ${state.user.firstName}.</h1>
+                <p class="mt-1 text-xs text-slate-500">Hari yang baru. Mari jalani satu langkah demi satu langkah.</p>
               </div>
-              <button onclick="navigate('reminders')" class="p-2.5 rounded-xl bg-white border border-sage-200/70 text-sage-700 hover:bg-sage-50 transition" aria-label="Reminders">
+              <button onclick="navigate('reminders')" class="p-2.5 rounded-xl bg-white border border-sage-200/70 text-sage-700 hover:bg-sage-50 transition" aria-label="Pengingat">
                 ${Icons.bell}
               </button>
             </div>
 
-            <!-- Mood Check-in Prompt Card -->
+            <!-- Kartu Cek Perasaan -->
             <div class="p-4 sm:p-5 rounded-3xl bg-sage-100/90 border border-sage-200/50">
               <div class="flex items-center justify-between">
-                <h2 class="text-sm font-bold text-sage-900">How are you feeling?</h2>
-                <button onclick="navigate('mood-checkin')" class="text-xs font-semibold text-sage-700 hover:underline">Check in →</button>
+                <h2 class="text-sm font-bold text-sage-900">Bagaimana perasaanmu?</h2>
+                <button onclick="navigate('mood-checkin')" class="text-xs font-semibold text-sage-700 hover:underline">Catat →</button>
               </div>
-              <p class="text-xs text-sage-700/80 mt-0.5">No right or wrong answer. Just you, today.</p>
+              <p class="text-xs text-sage-700/80 mt-0.5">Tidak ada jawaban benar atau salah. Cukup jujur pada dirimu hari ini.</p>
 
               <div class="mt-4 grid grid-cols-5 gap-2">
                 ${moods.map(m => {
@@ -1010,81 +1017,81 @@
               </div>
             </div>
 
-            <!-- Quick Actions -->
+            <!-- Aksi Cepat -->
             <div>
-              <h2 class="text-xs font-bold text-sage-900 mb-2.5">A moment for you</h2>
+              <h2 class="text-xs font-bold text-sage-900 mb-2.5">Sejenak untuk dirimu</h2>
               <div class="grid grid-cols-3 gap-3">
                 <button onclick="navigate('breathing-session')" class="p-3.5 rounded-2xl bg-mist-100 hover:bg-mist-200/70 text-left transition flex flex-col justify-between h-28">
                   <div class="w-8 h-8 rounded-xl bg-white/85 text-mist-700 flex items-center justify-center">${Icons.relax}</div>
                   <div>
-                    <div class="text-xs font-bold text-sage-900">Breathe</div>
-                    <div class="text-[11px] text-mist-700">2 min reset</div>
+                    <div class="text-xs font-bold text-sage-900">Bernapas</div>
+                    <div class="text-[11px] text-mist-700">Jeda 2 menit</div>
                   </div>
                 </button>
                 <button onclick="navigate('journal-editor')" class="p-3.5 rounded-2xl bg-sand-100 hover:bg-sand-200/70 text-left transition flex flex-col justify-between h-28">
                   <div class="w-8 h-8 rounded-xl bg-white/85 text-sand-700 flex items-center justify-center">${Icons.journal}</div>
                   <div>
-                    <div class="text-xs font-bold text-sage-900">Reflect</div>
-                    <div class="text-[11px] text-sand-700">Write a line</div>
+                    <div class="text-xs font-bold text-sage-900">Refleksi</div>
+                    <div class="text-[11px] text-sand-700">Tulis catatan</div>
                   </div>
                 </button>
                 <button onclick="navigate('professionals')" class="p-3.5 rounded-2xl bg-sage-100 hover:bg-sage-200/60 text-left transition flex flex-col justify-between h-28">
                   <div class="w-8 h-8 rounded-xl bg-white/85 text-sage-700 flex items-center justify-center">${Icons.heartHand}</div>
                   <div>
-                    <div class="text-xs font-bold text-sage-900">Get help</div>
-                    <div class="text-[11px] text-sage-700">Consultations</div>
+                    <div class="text-xs font-bold text-sage-900">Bantuan</div>
+                    <div class="text-[11px] text-sage-700">Konsultasi ahli</div>
                   </div>
                 </button>
               </div>
             </div>
 
-            <!-- Gentle Reminders -->
+            <!-- Pengingat Lembut -->
             <div>
               <div class="flex items-center justify-between mb-2">
-                <h2 class="text-xs font-bold text-sage-900">Your gentle reminders</h2>
-                <button onclick="navigate('reminders')" class="text-xs font-semibold text-sage-600 hover:underline">Manage</button>
+                <h2 class="text-xs font-bold text-sage-900">Pengingat lembutmu</h2>
+                <button onclick="navigate('reminders')" class="text-xs font-semibold text-sage-600 hover:underline">Kelola</button>
               </div>
               <button onclick="navigate('reminders')" class="w-full p-4 rounded-2xl bg-white border border-sage-200/70 flex items-center gap-3.5 hover:border-sage-300 transition text-left">
                 <div class="w-10 h-10 rounded-xl bg-sage-50 text-sage-600 flex items-center justify-center shrink-0">${Icons.clock}</div>
                 <div class="flex-1 min-w-0">
-                  <div class="text-xs font-semibold text-sage-900">Step away from your screen</div>
-                  <div class="text-[11px] text-slate-500">12:30 PM · A 5-minute break</div>
+                  <div class="text-xs font-semibold text-sage-900">Rehat sejenak dari layar</div>
+                  <div class="text-[11px] text-slate-500">12.30 WIB · Jeda 5 menit</div>
                 </div>
                 <span class="text-slate-400">${Icons.chevronRight}</span>
               </button>
             </div>
 
-            <!-- Featured Read -->
+            <!-- Bacaan Pilihan -->
             <div class="p-4 sm:p-5 rounded-3xl bg-mist-100/90 border border-mist-200/60">
               <div class="flex items-center justify-between">
-                <h3 class="text-sm font-bold text-sage-900">Leave work at work</h3>
-                <button onclick="openArticle('leave-work')" class="text-xs font-semibold text-sage-700 hover:underline">Read →</button>
+                <h3 class="text-sm font-bold text-sage-900">Tinggalkan pekerjaan di meja kerja</h3>
+                <button onclick="openArticle('leave-work')" class="text-xs font-semibold text-sage-700 hover:underline">Baca →</button>
               </div>
               <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">
-                Try a small end-of-day ritual to help your mind switch gears.
+                Coba ritual penutup singkat di akhir hari agar pikiranmu lebih mudah beralih ke waktu istirahat.
               </p>
               <div class="mt-3 flex items-center justify-between">
-                <span class="text-[10.5px] font-semibold uppercase tracking-wider text-mist-700">Stress Tips · 4 Min Read</span>
-                <button onclick="navigate('education')" class="text-xs font-medium text-sage-700 underline">Explore all</button>
+                <span class="text-[10.5px] font-semibold uppercase tracking-wider text-mist-700">Tips Stres · 4 Mnt Baca</span>
+                <button onclick="navigate('education')" class="text-xs font-medium text-sage-700 underline">Lihat semua</button>
               </div>
             </div>
           </div>
         `;
       },
 
-      // MOOD CHECK-IN
+      // CATAT SUASANA HATI
       'mood-checkin'() {
-        const moods = ['Low', 'Tense', 'Okay', 'Good', 'Great'];
-        const topics = ['Work', 'Sleep', 'Relationships', 'Health', 'Something else'];
+        const moods = ['Rendah', 'Tegang', 'Biasa', 'Baik', 'Hebat'];
+        const topics = ['Pekerjaan', 'Tidur', 'Hubungan', 'Kesehatan', 'Lainnya'];
         return `
           <div class="screen-enter space-y-5">
             <div class="flex items-start justify-between">
               <div>
-                <p class="text-[10.5px] font-semibold tracking-[0.12em] text-sage-600 uppercase">Mood / Tuesday, 13 October</p>
-                <h1 class="mt-1 text-[26px] font-bold text-sage-900">Let's check in.</h1>
-                <p class="mt-0.5 text-xs text-slate-500">How does this moment feel? Every feeling has a place here.</p>
+                <p class="text-[10.5px] font-semibold tracking-[0.12em] text-sage-600 uppercase">Suasana Hati / Selasa, 13 Oktober</p>
+                <h1 class="mt-1 text-[26px] font-bold text-sage-900">Yuk, cek perasaanmu.</h1>
+                <p class="mt-0.5 text-xs text-slate-500">Bagaimana rasanya momen ini? Setiap perasaan punya tempat di sini.</p>
               </div>
-              <button onclick="navigate('mood-history')" class="p-2.5 rounded-xl bg-white border border-sage-200 text-sage-700 hover:bg-sage-50" title="Mood History">
+              <button onclick="navigate('mood-history')" class="p-2.5 rounded-xl bg-white border border-sage-200 text-sage-700 hover:bg-sage-50" title="Riwayat Suasana Hati">
                 ${Icons.calendar}
               </button>
             </div>
@@ -1102,7 +1109,7 @@
             </div>
 
             <div>
-              <h2 class="text-xs font-bold text-sage-900 mb-2">What's on your mind?</h2>
+              <h2 class="text-xs font-bold text-sage-900 mb-2">Apa yang sedang memenuhi pikiranmu?</h2>
               <div class="flex flex-wrap gap-2">
                 ${topics.map(t => {
                   const active = state.moodDraft.topics.includes(t);
@@ -1116,39 +1123,39 @@
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-sage-900 mb-1.5">Add a note · <span class="font-normal text-slate-400">optional</span></label>
+              <label class="block text-xs font-bold text-sage-900 mb-1.5">Tambahkan catatan · <span class="font-normal text-slate-400">opsional</span></label>
               <div class="bg-white rounded-2xl border border-sage-200 p-3.5 focus-within:border-sage-600">
-                <textarea id="mood-note-input" rows="3" maxlength="300" oninput="updateMoodNote(this.value)" placeholder="Write a few gentle words about today..." class="w-full text-xs text-sage-900 leading-relaxed resize-none focus:outline-none">${state.moodDraft.note}</textarea>
+                <textarea id="mood-note-input" rows="3" maxlength="300" oninput="updateMoodNote(this.value)" placeholder="Tulis beberapa kata tentang harimu..." class="w-full text-xs text-sage-900 leading-relaxed resize-none focus:outline-none">${state.moodDraft.note}</textarea>
                 <div class="text-right text-[10.5px] text-slate-400" id="mood-char-count">${state.moodDraft.note.length} / 300</div>
               </div>
             </div>
 
             <div class="p-3.5 rounded-2xl bg-sage-100/80 text-xs text-sage-800 leading-relaxed flex items-start gap-2.5">
               <span class="mt-0.5 text-sage-600">${Icons.lock}</span>
-              <span>This check-in is for you. It won't be shared with a professional unless you choose to.</span>
+              <span>Catatan ini hanya untukmu. Tidak akan dibagikan ke tenaga profesional kecuali kamu sendiri yang memilihnya.</span>
             </div>
 
             <button onclick="saveMoodCheckin()" class="w-full py-3.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm shadow-sm transition">
-              Save check-in
+              Simpan catatan perasaan
             </button>
 
             <button onclick="navigate('mood-history')" class="w-full py-1 text-center text-xs font-semibold text-sage-700 hover:underline">
-              View my mood history
+              Lihat riwayat suasana hatiku
             </button>
           </div>
         `;
       },
 
-      // MOOD HISTORY
+      // RIWAYAT SUASANA HATI
       'mood-history'() {
-        const daysHeader = ['M','T','W','T','F','S','S'];
+        const daysHeader = ['S','S','R','K','J','S','M'];
         const totalDays = 18;
-        const selectedLog = state.moodLogs[state.selectedMoodDay] || { mood: 'No check-in', topics: [], note: 'Tap "Check in" to log how this day felt.' };
+        const selectedLog = state.moodLogs[state.selectedMoodDay] || { mood: 'Belum dicatat', topics: [], note: 'Ketuk untuk mencatat bagaimana perasaanmu di hari ini.' };
 
         const chartDays = [7, 8, 9, 10, 11, 12, 13];
         const coords = chartDays.map((d, i) => {
           const score = state.moodLogs[d]?.score || 3;
-          const x = 35 + i * 44;
+          const x = 40 + i * 43;
           const y = 92 - (score - 1) * 18;
           return { d, x, y, score };
         });
@@ -1158,24 +1165,24 @@
           <div class="screen-enter space-y-5">
             <div>
               <button onclick="navigate('mood-checkin')" class="inline-flex items-center gap-1 text-[10.5px] font-semibold tracking-[0.1em] text-sage-600 uppercase">
-                ${Icons.back} <span>Mood / History</span>
+                ${Icons.back} <span>Suasana Hati / Riwayat</span>
               </button>
-              <h1 class="mt-1 text-[26px] font-bold text-sage-900">Your mood, over time.</h1>
+              <h1 class="mt-1 text-[26px] font-bold text-sage-900">Suasana hatimu, dari waktu ke waktu.</h1>
             </div>
 
             <div class="flex gap-2">
-              ${['Calendar', 'Insights'].map(tab => `
+              ${['Kalender', 'Wawasan'].map(tab => `
                 <button onclick="state.moodHistoryTab='${tab}'; render();" class="px-4 py-1.5 rounded-full text-xs font-semibold transition ${state.moodHistoryTab === tab ? 'bg-sage-600 text-white' : 'bg-white border border-sage-200 text-sage-700'}">
                   ${tab}
                 </button>
               `).join('')}
             </div>
 
-            ${state.moodHistoryTab === 'Calendar' ? `
+            ${state.moodHistoryTab === 'Kalender' ? `
               <div class="p-4 sm:p-5 rounded-3xl bg-white border border-sage-200/70">
                 <div class="flex items-center justify-between mb-3">
                   <span class="text-slate-400">${Icons.back}</span>
-                  <span class="text-xs font-bold text-sage-900">October 2026</span>
+                  <span class="text-xs font-bold text-sage-900">Oktober 2026</span>
                   <span class="text-slate-400">${Icons.chevronRight}</span>
                 </div>
                 <div class="grid grid-cols-7 gap-1 text-center text-[10.5px] font-semibold text-slate-400 mb-2">
@@ -1202,30 +1209,30 @@
                 </div>
                 <p class="mt-3 text-[11px] text-slate-400 flex items-center gap-1.5">
                   <span class="w-2 h-2 rounded-full bg-sage-600 inline-block"></span>
-                  <span>Check-in logged · Tap a day to reflect</span>
+                  <span>Tercatat · Ketuk tanggal untuk melihat refleksi</span>
                 </p>
               </div>
             ` : `
               <div class="p-5 rounded-3xl bg-sage-100/80 border border-sage-200/60 space-y-2">
-                <div class="text-xs font-bold text-sage-900">Gentle patterns this week</div>
+                <div class="text-xs font-bold text-sage-900">Pola lembut minggu ini</div>
                 <p class="text-xs text-sage-800 leading-relaxed">
-                  You checked in <span class="font-semibold">7 days</span> in October. Your calmer days often included <span class="font-semibold">Sleep</span> and <span class="font-semibold">Relationships</span>, while <span class="font-semibold">Work</span> showed up on tenser mornings.
+                  Kamu mencatat suasana hati selama <span class="font-semibold">7 hari</span> di bulan Oktober. Hari yang lebih tenang sering berkaitan dengan <span class="font-semibold">Tidur</span> dan <span class="font-semibold">Hubungan</span>, sedangkan <span class="font-semibold">Pekerjaan</span> sering muncul di pagi yang lebih tegang.
                 </p>
               </div>
             `}
 
             <div class="p-4 sm:p-5 rounded-3xl bg-sage-100/70 border border-sage-200/50">
               <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-bold text-sage-900">Your last 7 days</span>
-                <span class="text-[11px] font-medium text-sage-700">7–13 Oct</span>
+                <span class="text-xs font-bold text-sage-900">7 hari terakhir</span>
+                <span class="text-[11px] font-medium text-sage-700">7–13 Okt</span>
               </div>
               <svg viewBox="0 0 320 112" class="w-full h-32">
-                <line x1="30" y1="20" x2="305" y2="20" stroke="#CFE0D5" stroke-dasharray="3 3"/>
-                <line x1="30" y1="56" x2="305" y2="56" stroke="#CFE0D5" stroke-dasharray="3 3"/>
-                <line x1="30" y1="92" x2="305" y2="92" stroke="#CFE0D5" stroke-dasharray="3 3"/>
-                <text x="0" y="24" font-size="9" fill="#5D7068">Great</text>
-                <text x="0" y="60" font-size="9" fill="#5D7068">Okay</text>
-                <text x="0" y="96" font-size="9" fill="#5D7068">Low</text>
+                <line x1="36" y1="20" x2="305" y2="20" stroke="#CFE0D5" stroke-dasharray="3 3"/>
+                <line x1="36" y1="56" x2="305" y2="56" stroke="#CFE0D5" stroke-dasharray="3 3"/>
+                <line x1="36" y1="92" x2="305" y2="92" stroke="#CFE0D5" stroke-dasharray="3 3"/>
+                <text x="0" y="24" font-size="8.5" fill="#5D7068">Hebat</text>
+                <text x="0" y="60" font-size="8.5" fill="#5D7068">Biasa</text>
+                <text x="0" y="96" font-size="8.5" fill="#5D7068">Rendah</text>
 
                 <polyline fill="none" stroke="#2E604E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${polyPoints}" />
                 ${coords.map(c => `
@@ -1233,15 +1240,15 @@
                   <text x="${c.x}" y="109" text-anchor="middle" font-size="9" fill="#5D7068">${c.d}</text>
                 `).join('')}
               </svg>
-              <p class="text-[10.5px] text-sage-700/80 mt-1">Feelings fluctuate. This is reflection, not a diagnosis.</p>
+              <p class="text-[10.5px] text-sage-700/80 mt-1">Perasaan selalu naik turun. Ini adalah sarana refleksi, bukan diagnosis medis.</p>
             </div>
 
             <button onclick="navigate('mood-checkin')" class="w-full p-4 rounded-2xl bg-white border border-sage-200/80 flex items-center gap-3 text-left hover:border-sage-300 transition">
               <div class="w-10 h-10 rounded-xl bg-sage-100 flex items-center justify-center shrink-0">
-                ${moodFaceSvg(selectedLog.mood === 'No check-in' ? 'Okay' : selectedLog.mood)}
+                ${moodFaceSvg(selectedLog.mood === 'Belum dicatat' ? 'Biasa' : selectedLog.mood)}
               </div>
               <div class="flex-1 min-w-0">
-                <div class="text-xs font-bold text-sage-900">${state.selectedMoodDay === 13 ? 'Today' : `${state.selectedMoodDay} Oct`} · ${selectedLog.mood}</div>
+                <div class="text-xs font-bold text-sage-900">${state.selectedMoodDay === 13 ? 'Hari ini' : `${state.selectedMoodDay} Okt`} · ${selectedLog.mood}</div>
                 <div class="text-[11px] text-slate-500 truncate">${selectedLog.note}</div>
               </div>
               <span class="text-slate-400">${Icons.chevronRight}</span>
@@ -1250,8 +1257,8 @@
             <button onclick="navigate('plans')" class="w-full p-4 rounded-2xl bg-sand-100 border border-sand-200/70 flex items-center gap-3 text-left hover:bg-sand-200/50 transition">
               <div class="w-10 h-10 rounded-xl bg-white/80 text-sand-700 flex items-center justify-center shrink-0">${Icons.sparkle}</div>
               <div class="flex-1">
-                <div class="text-xs font-bold text-sage-900">More space to understand yourself</div>
-                <div class="text-[11px] text-sand-700">Explore detailed mood insights with Premium</div>
+                <div class="text-xs font-bold text-sage-900">Ruang lebih luas untuk memahami diri</div>
+                <div class="text-[11px] text-sand-700">Lihat analisis suasana hati lebih lengkap dengan Premium</div>
               </div>
               <span class="text-sand-700">${Icons.chevronRight}</span>
             </button>
@@ -1259,7 +1266,7 @@
         `;
       },
 
-      // JOURNAL HISTORY
+      // RIWAYAT JURNAL
       'journal-history'() {
         const q = state.journalSearch.trim().toLowerCase();
         const filtered = state.journals.filter(j =>
@@ -1269,33 +1276,33 @@
           <div class="screen-enter space-y-5">
             <div class="flex items-start justify-between">
               <div>
-                <p class="text-[10.5px] font-semibold tracking-[0.12em] text-sage-600 uppercase">Journal / Your Reflections</p>
-                <h1 class="mt-1 text-[26px] font-bold text-sage-900">A space to reflect.</h1>
+                <p class="text-[10.5px] font-semibold tracking-[0.12em] text-sage-600 uppercase">Jurnal / Refleksimu</p>
+                <h1 class="mt-1 text-[26px] font-bold text-sage-900">Ruang untuk berefleksi.</h1>
               </div>
-              <button onclick="toggleJournalSearch()" class="p-2.5 rounded-xl bg-white border border-sage-200 text-sage-700 hover:bg-sage-50" aria-label="Search journal">
+              <button onclick="toggleJournalSearch()" class="p-2.5 rounded-xl bg-white border border-sage-200 text-sage-700 hover:bg-sage-50" aria-label="Cari jurnal">
                 ${Icons.search}
               </button>
             </div>
 
             ${state.showJournalSearch ? `
-              <input type="text" value="${state.journalSearch}" oninput="state.journalSearch=this.value; render();" placeholder="Search reflections..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-sage-200 text-xs focus:outline-none focus:border-sage-600" />
+              <input type="text" value="${state.journalSearch}" oninput="state.journalSearch=this.value; render();" placeholder="Cari catatan refleksi..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-sage-200 text-xs focus:outline-none focus:border-sage-600" />
             ` : ''}
 
             <div class="p-4 sm:p-5 rounded-3xl bg-sand-100 border border-sand-200/70">
-              <p class="text-[10px] font-bold tracking-[0.12em] text-sand-700 uppercase">Today's Writing Prompt</p>
+              <p class="text-[10px] font-bold tracking-[0.12em] text-sand-700 uppercase">Pertanyaan Pemantik Hari Ini</p>
               <p class="mt-1.5 text-sm font-semibold text-sage-900 leading-snug">
                 ${JOURNAL_PROMPTS[state.journalPromptIndex]}
               </p>
             </div>
 
             <button onclick="navigate('journal-editor')" class="w-full py-3.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm shadow-sm transition">
-              + Write a reflection
+              + Tulis refleksi
             </button>
 
             <div>
               <div class="flex items-center justify-between mb-2.5">
-                <h2 class="text-xs font-bold text-sage-900">Recent reflections</h2>
-                <span class="text-xs text-slate-400">October</span>
+                <h2 class="text-xs font-bold text-sage-900">Refleksi terbaru</h2>
+                <span class="text-xs text-slate-400">Oktober</span>
               </div>
 
               <div class="space-y-3">
@@ -1307,40 +1314,40 @@
                     </div>
                     <h3 class="mt-1 text-sm font-bold text-sage-900">${entry.title}</h3>
                     <p class="mt-1 text-xs text-slate-500 leading-relaxed line-clamp-2">${entry.body}</p>
-                    <p class="mt-2 text-[11px] text-sage-600 font-medium">${entry.mood} · Private reflection</p>
+                    <p class="mt-2 text-[11px] text-sage-600 font-medium">${entry.mood} · Catatan pribadi</p>
                   </div>
                 `).join('')}
               </div>
             </div>
 
             <p class="text-center text-[11px] text-slate-400 pt-1">
-              No streaks to keep. Return whenever you need a moment.
+              Tidak perlu mengejar target harian. Kembalilah kapan pun kamu butuh ruang.
             </p>
           </div>
         `;
       },
 
-      // JOURNAL EDITOR
+      // EDITOR JURNAL
       'journal-editor'() {
         const words = state.journalDraft.body.trim() ? state.journalDraft.body.trim().split(/\s+/).length : 0;
         return `
           <div class="screen-enter space-y-4">
             <button onclick="navigate('journal-history')" class="inline-flex items-center gap-1 text-[10.5px] font-semibold tracking-[0.1em] text-sage-600 uppercase">
-              ${Icons.back} <span>Journal / Tuesday, 13 October</span>
+              ${Icons.back} <span>Jurnal / Selasa, 13 Oktober</span>
             </button>
 
-            <h1 class="text-[26px] font-bold text-sage-900">What's on your mind?</h1>
+            <h1 class="text-[26px] font-bold text-sage-900">Apa yang ada di pikiranmu?</h1>
 
             <div class="p-4 rounded-2xl bg-sand-100 border border-sand-200/70">
-              <p class="text-[10px] font-bold tracking-[0.12em] text-sand-700 uppercase">A Gentle Place To Start</p>
+              <p class="text-[10px] font-bold tracking-[0.12em] text-sand-700 uppercase">Awal Yang Lembut Untuk Menulis</p>
               <p class="mt-1 text-xs font-semibold text-sage-900">${JOURNAL_PROMPTS[state.journalPromptIndex]}</p>
               <button onclick="cyclePrompt()" class="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-sand-700 hover:underline">
-                <span>Try another prompt</span> ${Icons.refresh}
+                <span>Coba pertanyaan lain</span> ${Icons.refresh}
               </button>
             </div>
 
             <div class="flex flex-wrap gap-2">
-              ${['One small win', 'What I need', 'Gratitude'].map(chip => `
+              ${['Satu hal baik', 'Yang kubutuhkan', 'Rasa syukur'].map(chip => `
                 <button onclick="insertJournalStarter('${chip}')" class="px-3.5 py-1.5 rounded-full bg-white border border-sage-200 text-xs font-medium text-sage-700 hover:bg-sage-50 transition">
                   ${chip}
                 </button>
@@ -1348,44 +1355,44 @@
             </div>
 
             <div class="p-4 rounded-2xl bg-white border border-sage-200/80 space-y-2 focus-within:border-sage-600">
-              <input id="journal-title" type="text" value="${state.journalDraft.title}" oninput="state.journalDraft.title=this.value" placeholder="Give this reflection a title" class="w-full text-sm font-bold text-sage-900 focus:outline-none" />
-              <textarea id="journal-body" rows="7" oninput="updateJournalBody(this.value)" placeholder="Write freely—this space is just for you..." class="w-full text-xs text-slate-600 leading-relaxed resize-none focus:outline-none">${state.journalDraft.body}</textarea>
-              <div id="journal-word-count" class="text-[11px] text-slate-400 pt-1">${words} words · Not saved yet</div>
+              <input id="journal-title" type="text" value="${state.journalDraft.title}" oninput="state.journalDraft.title=this.value" placeholder="Beri judul untuk refleksi ini" class="w-full text-sm font-bold text-sage-900 focus:outline-none" />
+              <textarea id="journal-body" rows="7" oninput="updateJournalBody(this.value)" placeholder="Tuliskan dengan bebas—ruang ini hanya untukmu..." class="w-full text-xs text-slate-600 leading-relaxed resize-none focus:outline-none">${state.journalDraft.body}</textarea>
+              <div id="journal-word-count" class="text-[11px] text-slate-400 pt-1">${words} kata · Belum disimpan</div>
             </div>
 
             <p class="flex items-center gap-1.5 text-xs text-sage-700">
-              ${Icons.lock} <span>Private by default. You choose what to share.</span>
+              ${Icons.lock} <span>Bersifat pribadi secara bawaan. Kamu yang menentukan apa yang dibagikan.</span>
             </p>
 
             <button onclick="saveJournalEntry()" class="w-full py-3.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm shadow-sm transition">
-              Save reflection
+              Simpan refleksi
             </button>
-            <button onclick="navigate('journal-history'); showToast('Draft kept safely on device');" class="w-full py-1 text-center text-xs font-medium text-slate-500 hover:text-sage-700">
-              Save later? Keep as a draft
+            <button onclick="navigate('journal-history'); showToast('Draf tersimpan aman di perangkat');" class="w-full py-1 text-center text-xs font-medium text-slate-500 hover:text-sage-700">
+              Lanjutkan nanti? Simpan sebagai draf
             </button>
           </div>
         `;
       },
 
-      // RELAX LIBRARY
+      // PUSTAKA RELAKSASI
       'relax-library'() {
         const items = [
-          { title: 'Unwind your shoulders', sub: '5 min · Guided body relaxation · Free', cat: 'Relaxation', locked: false, tint: 'bg-sage-100/80 text-sage-700' },
-          { title: 'A gentler end to the day', sub: '8 min · Wind-down audio · Free', cat: 'Relaxation', locked: false, tint: 'bg-mist-100 text-mist-700' },
-          { title: 'Rest beyond the workday', sub: '10 min · 7-day program · Premium', cat: 'Breathing', locked: state.user.plan !== 'Premium', tint: 'bg-sand-100 text-sand-700' },
+          { title: 'Lepaskan ketegangan bahu', sub: '5 mnt · Relaksasi tubuh terpandu · Gratis', cat: 'Relaksasi', locked: false, tint: 'bg-sage-100/80 text-sage-700' },
+          { title: 'Penutup hari yang lebih tenang', sub: '8 mnt · Audio pengantar istirahat · Gratis', cat: 'Relaksasi', locked: false, tint: 'bg-mist-100 text-mist-700' },
+          { title: 'Istirahat di luar jam kerja', sub: '10 mnt · Program 7 hari · Premium', cat: 'Pernapasan', locked: state.user.plan !== 'Premium', tint: 'bg-sand-100 text-sand-700' },
         ];
-        const visible = items.filter(i => state.relaxFilter === 'All' || i.cat === state.relaxFilter);
+        const visible = items.filter(i => state.relaxFilter === 'Semua' || i.cat === state.relaxFilter);
 
         return `
           <div class="screen-enter space-y-5">
             <div>
-              <p class="text-[10.5px] font-semibold tracking-[0.12em] text-sage-600 uppercase">Relax / A Moment Of Calm</p>
-              <h1 class="mt-1 text-[26px] font-bold text-sage-900">Find your exhale.</h1>
-              <p class="mt-0.5 text-xs text-slate-500">Short sessions for the spaces between work and everything else.</p>
+              <p class="text-[10.5px] font-semibold tracking-[0.12em] text-sage-600 uppercase">Relaksasi / Momen Tenang</p>
+              <h1 class="mt-1 text-[26px] font-bold text-sage-900">Temukan hembusan tenangmu.</h1>
+              <p class="mt-0.5 text-xs text-slate-500">Sesi singkat untuk jeda di antara pekerjaan dan rutinitas harianmu.</p>
             </div>
 
             <div class="flex gap-2">
-              ${['All', 'Breathing', 'Relaxation'].map(f => `
+              ${['Semua', 'Pernapasan', 'Relaksasi'].map(f => `
                 <button onclick="state.relaxFilter='${f}'; render();" class="px-4 py-1.5 rounded-full text-xs font-semibold transition ${state.relaxFilter === f ? 'bg-sage-600 text-white' : 'bg-white border border-sage-200 text-sage-700'}">
                   ${f}
                 </button>
@@ -1395,16 +1402,16 @@
             <div class="p-4 rounded-3xl bg-sage-100/80 border border-sage-200/60 space-y-3.5">
               ${Artworks.mistyLake}
               <div>
-                <p class="text-[10px] font-bold tracking-[0.1em] text-sage-600 uppercase">Start Small · 2 Minutes</p>
-                <h2 class="mt-0.5 text-base font-bold text-sage-900">The between-meetings reset</h2>
+                <p class="text-[10px] font-bold tracking-[0.1em] text-sage-600 uppercase">Mulai Ringan · 2 Menit</p>
+                <h2 class="mt-0.5 text-base font-bold text-sage-900">Jeda tenang di antara rapat</h2>
               </div>
               <button onclick="navigate('breathing-session')" class="w-full py-3.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-xs shadow-sm transition flex items-center justify-center gap-2">
-                ${Icons.play} <span>Start guided breathing</span>
+                ${Icons.play} <span>Mulai napas terpandu</span>
               </button>
             </div>
 
             <div>
-              <h2 class="text-xs font-bold text-sage-900 mb-2.5">Take what you need</h2>
+              <h2 class="text-xs font-bold text-sage-900 mb-2.5">Pilih sesuai kebutuhanmu</h2>
               <div class="space-y-2.5">
                 ${visible.map(s => `
                   <button onclick="${s.locked ? "navigate('plans')" : `startRelaxAudio('${s.title}')`}" class="w-full p-4 rounded-2xl bg-white border border-sage-200/70 hover:border-sage-300 flex items-center gap-3.5 text-left transition">
@@ -1422,66 +1429,66 @@
             </div>
 
             <p class="text-[11px] text-slate-400 leading-relaxed">
-              Breathe naturally. If an exercise feels uncomfortable, pause or stop whenever you need.
+              Bernapaslah dengan nyaman. Jika latihan terasa kurang nyaman, jeda atau hentikan kapan saja.
             </p>
           </div>
         `;
       },
 
-      // GUIDED BREATHING SESSION
+      // SESI PERNAPASAN TERPANDU
       'breathing-session'() {
         const isInhale = state.breathing.phase === 'inhale';
         return `
           <div class="screen-enter flex flex-col justify-between min-h-[72vh]">
             <div>
               <button onclick="navigate('relax-library')" class="inline-flex items-center gap-1 text-[10.5px] font-semibold tracking-[0.1em] text-sage-600 uppercase">
-                ${Icons.back} <span>Relax / 2-Minute Reset</span>
+                ${Icons.back} <span>Relaksasi / Jeda 2 Menit</span>
               </button>
-              <h1 class="mt-1 text-[26px] font-bold text-sage-900 leading-tight">Come back to your breath.</h1>
+              <h1 class="mt-1 text-[26px] font-bold text-sage-900 leading-tight">Kembali pada napasmu.</h1>
               <p class="mt-2 text-center text-xs text-slate-500 px-4">
-                Let your shoulders soften. There's nothing to get right.
+                Rilekskan bahumu. Tidak ada yang perlu dikejar atau dilakukan dengan sempurna.
               </p>
             </div>
 
             <div class="my-8 flex flex-col items-center">
               <div class="w-56 h-56 rounded-full bg-sage-100/90 flex items-center justify-center">
                 <div id="breath-orb" class="breath-orb w-40 h-40 rounded-full bg-sage-600 text-white flex flex-col items-center justify-center text-center shadow-lg ${state.breathing.running ? (isInhale ? 'inhale' : 'exhale') : ''}">
-                  <div id="breath-phase-title" class="font-display font-bold text-lg">${isInhale ? 'Breathe in' : 'Breathe out'}</div>
-                  <div id="breath-phase-sub" class="text-[11px] text-sage-100 mt-0.5">${isInhale ? 'Slowly · 4 seconds' : 'Gently · 6 seconds'}</div>
+                  <div id="breath-phase-title" class="font-display font-bold text-lg">${isInhale ? 'Tarik napas' : 'Hembuskan'}</div>
+                  <div id="breath-phase-sub" class="text-[11px] text-sage-100 mt-0.5">${isInhale ? 'Pelan · 4 detik' : 'Lembut · 6 detik'}</div>
                 </div>
               </div>
 
               <div class="mt-6 flex items-center gap-2">
-                <span id="pill-inhale" class="px-3.5 py-1 rounded-full text-xs font-semibold ${isInhale ? 'bg-sage-600 text-white' : 'bg-white border border-sage-200 text-sage-700'}">Inhale 4s</span>
-                <span id="pill-exhale" class="px-3.5 py-1 rounded-full text-xs font-medium ${!isInhale ? 'bg-sage-600 text-white' : 'bg-white border border-sage-200 text-sage-700'}">Exhale 6s</span>
+                <span id="pill-inhale" class="px-3.5 py-1 rounded-full text-xs font-semibold ${isInhale ? 'bg-sage-600 text-white' : 'bg-white border border-sage-200 text-sage-700'}">Tarik 4 dtk</span>
+                <span id="pill-exhale" class="px-3.5 py-1 rounded-full text-xs font-medium ${!isInhale ? 'bg-sage-600 text-white' : 'bg-white border border-sage-200 text-sage-700'}">Hembus 6 dtk</span>
               </div>
 
               <div id="breath-clock" class="mt-4 font-display text-4xl font-bold text-sage-900 tracking-tight">${formatMMSS(state.breathing.secondsLeft)}</div>
-              <div class="text-xs text-slate-400">remaining of 2:00</div>
+              <div class="text-xs text-slate-400">tersisa dari 2:00</div>
             </div>
 
             <div class="space-y-2.5 max-w-sm mx-auto w-full">
               <button onclick="toggleBreathingPause()" class="w-full py-3.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2">
                 ${state.breathing.running ? Icons.pause : Icons.play}
-                <span>${state.breathing.running ? 'Pause session' : 'Resume session'}</span>
+                <span>${state.breathing.running ? 'Jeda sesi' : 'Lanjutkan sesi'}</span>
               </button>
-              <button onclick="stopBreathingTimer(); state.breathing.secondsLeft=120; navigate('relax-library'); showToast('Session ended gently');" class="w-full py-3 rounded-2xl bg-white hover:bg-sage-50 text-sage-800 font-semibold text-sm border border-sage-200 transition">
-                End session
+              <button onclick="stopBreathingTimer(); state.breathing.secondsLeft=120; navigate('relax-library'); showToast('Sesi selesai dengan tenang');" class="w-full py-3 rounded-2xl bg-white hover:bg-sage-50 text-sage-800 font-semibold text-sm border border-sage-200 transition">
+                Akhiri sesi
               </button>
               <p class="text-center text-[11px] text-slate-400 pt-1">
-                Keep your breath comfortable. Return to your natural rhythm at any time.
+                Jaga napas tetap terasa nyaman. Kembali ke ritme napas alami kapan pun kamu mau.
               </p>
             </div>
           </div>
         `;
       },
 
-      // EDUCATION EXPLORE
+      // JELAJAH & EDUKASI
       education() {
-        const topics = ['For you', 'Work stress', 'Sleep', 'Boundaries', 'Self-care'];
+        const topics = ['Untukmu', 'Stres kerja', 'Tidur', 'Batasan diri', 'Perawatan diri'];
         const q = state.eduSearch.trim().toLowerCase();
         const filtered = state.articles.filter(a => {
-          const matchTopic = state.eduTopic === 'For you' || a.category === state.eduTopic;
+          const matchTopic = state.eduTopic === 'Untukmu' || a.category === state.eduTopic;
           const matchQ = !q || a.title.toLowerCase().includes(q) || a.category.toLowerCase().includes(q);
           return matchTopic && matchQ;
         });
@@ -1491,19 +1498,19 @@
             <div class="flex items-start justify-between">
               <div>
                 <button onclick="navigate('home')" class="inline-flex items-center gap-1 text-[10.5px] font-semibold tracking-[0.1em] text-sage-600 uppercase">
-                  ${Icons.back} <span>Explore / Education</span>
+                  ${Icons.back} <span>Jelajah / Edukasi</span>
                 </button>
-                <h1 class="mt-1 text-[26px] font-bold text-sage-900 leading-tight">Understand. Then unwind.</h1>
+                <h1 class="mt-1 text-[26px] font-bold text-sage-900 leading-tight">Pahami, lalu tenangkan diri.</h1>
               </div>
-              <button onclick="navigate('saved-articles')" class="p-2.5 rounded-xl bg-white border border-sage-200 text-sage-700 hover:bg-sage-50" title="Saved articles">
+              <button onclick="navigate('saved-articles')" class="p-2.5 rounded-xl bg-white border border-sage-200 text-sage-700 hover:bg-sage-50" title="Artikel tersimpan">
                 ${Icons.bookmark}
               </button>
             </div>
 
             <div>
-              <label class="block text-xs font-semibold text-sage-900 mb-1.5">What would you like to explore?</label>
+              <label class="block text-xs font-semibold text-sage-900 mb-1.5">Topik apa yang ingin kamu pelajari?</label>
               <div class="relative">
-                <input type="text" value="${state.eduSearch}" oninput="state.eduSearch=this.value; render();" placeholder="Search articles and topics" class="w-full pl-3.5 pr-9 py-2.5 rounded-xl bg-white border border-sage-200 text-xs focus:outline-none focus:border-sage-600" />
+                <input type="text" value="${state.eduSearch}" oninput="state.eduSearch=this.value; render();" placeholder="Cari artikel atau topik" class="w-full pl-3.5 pr-9 py-2.5 rounded-xl bg-white border border-sage-200 text-xs focus:outline-none focus:border-sage-600" />
                 <span class="absolute right-3 top-2.5 text-slate-400">${Icons.search}</span>
               </div>
             </div>
@@ -1518,15 +1525,15 @@
 
             <div onclick="openArticle('leave-work')" class="p-4 rounded-3xl bg-sand-100 border border-sand-200/70 cursor-pointer hover:bg-sand-200/40 transition">
               ${Artworks.deskWarm}
-              <p class="mt-3 text-[10px] font-bold tracking-[0.1em] text-sand-700 uppercase">Work Stress · 4 Min Read</p>
-              <h2 class="mt-0.5 text-base font-bold text-sage-900">Leave work at work</h2>
-              <p class="mt-0.5 text-xs text-slate-600">A small closing ritual for a calmer evening.</p>
+              <p class="mt-3 text-[10px] font-bold tracking-[0.1em] text-sand-700 uppercase">Stres Kerja · 4 Mnt Baca</p>
+              <h2 class="mt-0.5 text-base font-bold text-sage-900">Tinggalkan pekerjaan di meja kerja</h2>
+              <p class="mt-0.5 text-xs text-slate-600">Ritual penutup sederhana untuk malam yang lebih tenang.</p>
             </div>
 
             <div>
               <div class="flex items-center justify-between mb-2.5">
-                <h2 class="text-xs font-bold text-sage-900">More for your everyday</h2>
-                <button onclick="navigate('saved-articles')" class="text-xs font-semibold text-sage-600 hover:underline">Saved →</button>
+                <h2 class="text-xs font-bold text-sage-900">Bacaan lain untuk keseharianmu</h2>
+                <button onclick="navigate('saved-articles')" class="text-xs font-semibold text-sage-600 hover:underline">Tersimpan →</button>
               </div>
               <div class="space-y-2.5">
                 ${filtered.filter(a => a.id !== 'leave-work').map(a => `
@@ -1543,13 +1550,13 @@
             </div>
 
             <p class="text-[11px] text-slate-400 leading-relaxed">
-              General self-care education, not medical advice. Seek professional support when you need it.
+              Edukasi perawatan diri umum, bukan saran medis. Hubungi tenaga profesional saat kamu membutuhkannya.
             </p>
           </div>
         `;
       },
 
-      // ARTICLE DETAIL
+      // DETAIL ARTIKEL
       'article-detail'() {
         const art = state.articles.find(a => a.id === state.selectedArticleId) || state.articles[0];
         const isSaved = state.savedArticleIds.includes(art.id);
@@ -1558,16 +1565,16 @@
           <div class="screen-enter space-y-5">
             <div class="flex items-center justify-between">
               <button onclick="goBack('education')" class="inline-flex items-center gap-1 text-[10.5px] font-semibold tracking-[0.1em] text-sage-600 uppercase">
-                ${Icons.back} <span>Education / ${art.category}</span>
+                ${Icons.back} <span>Edukasi / ${art.category}</span>
               </button>
-              <button onclick="toggleSaveArticle('${art.id}')" class="p-2.5 rounded-xl bg-white border border-sage-200 ${isSaved ? 'text-sage-600' : 'text-slate-400'}" aria-label="Save article">
+              <button onclick="toggleSaveArticle('${art.id}')" class="p-2.5 rounded-xl bg-white border border-sage-200 ${isSaved ? 'text-sage-600' : 'text-slate-400'}" aria-label="Simpan artikel">
                 ${isSaved ? Icons.bookmarkFilled : Icons.bookmark}
               </button>
             </div>
 
             <div>
               <h1 class="text-[26px] font-bold text-sage-900 leading-tight">${art.title}</h1>
-              <p class="mt-1 text-xs text-slate-500">MindMate editorial · ${art.readTime} · ${art.date}</p>
+              <p class="mt-1 text-xs text-slate-500">Editorial MindMate · ${art.readTime} · ${art.date}</p>
             </div>
 
             ${Artworks.deskWarm}
@@ -1584,41 +1591,41 @@
             </div>
 
             <div class="p-4 sm:p-5 rounded-2xl bg-sage-100/80 border border-sage-200/60">
-              <div class="text-xs font-bold text-sage-900">Try it tonight</div>
+              <div class="text-xs font-bold text-sage-900">Coba malam ini</div>
               <p class="mt-1 text-xs text-sage-800 leading-relaxed">${art.tryTonight}</p>
             </div>
 
             <button onclick="toggleSaveArticle('${art.id}')" class="w-full py-3.5 rounded-2xl ${isSaved ? 'bg-sage-100 text-sage-800 border border-sage-300' : 'bg-sage-600 hover:bg-sage-700 text-white'} font-semibold text-sm transition flex items-center justify-center gap-2">
               ${isSaved ? Icons.check : Icons.bookmark}
-              <span>${isSaved ? 'Saved in your library' : 'Save article'}</span>
+              <span>${isSaved ? 'Tersimpan di pustakamu' : 'Simpan artikel'}</span>
             </button>
 
             <p class="text-[11px] text-slate-400 text-center">
-              This article supports self-care. It is not a substitute for professional help.
+              Artikel ini mendukung perawatan diri dan bukan pengganti bantuan tenaga profesional.
             </p>
           </div>
         `;
       },
 
-      // SAVED ARTICLES
+      // ARTIKEL TERSIMPAN
       'saved-articles'() {
         const saved = state.articles.filter(a => state.savedArticleIds.includes(a.id));
         return `
           <div class="screen-enter space-y-5">
             <div>
               <button onclick="navigate('education')" class="inline-flex items-center gap-1 text-[10.5px] font-semibold tracking-[0.1em] text-sage-600 uppercase">
-                ${Icons.back} <span>Education / Saved</span>
+                ${Icons.back} <span>Edukasi / Tersimpan</span>
               </button>
-              <h1 class="mt-1 text-[26px] font-bold text-sage-900">Keep a little inspiration.</h1>
-              <p class="mt-0.5 text-xs text-slate-500">${saved.length} saved reads. Come back to them whenever you have a moment.</p>
+              <h1 class="mt-1 text-[26px] font-bold text-sage-900">Simpan sedikit inspirasi.</h1>
+              <p class="mt-0.5 text-xs text-slate-500">${saved.length} bacaan tersimpan. Kembalilah membacanya kapan pun kamu punya waktu.</p>
             </div>
 
             ${saved.length === 0 ? `
               <div class="p-6 rounded-3xl bg-white border border-sage-200/70 space-y-3">
                 <div class="text-sage-600">${Icons.bookmark}</div>
-                <div class="text-sm font-bold text-sage-900">A little inspiration, when you need it.</div>
-                <p class="text-xs text-slate-500">Save an article while browsing. Your reads will appear here.</p>
-                <button onclick="navigate('education')" class="w-full py-3 rounded-2xl bg-sage-600 text-white text-xs font-semibold">Explore articles</button>
+                <div class="text-sm font-bold text-sage-900">Sedikit inspirasi saat kamu membutuhkannya.</div>
+                <p class="text-xs text-slate-500">Simpan artikel saat menjelajah. Daftar bacaanmu akan muncul di sini.</p>
+                <button onclick="navigate('education')" class="w-full py-3 rounded-2xl bg-sage-600 text-white text-xs font-semibold">Jelajahi artikel</button>
               </div>
             ` : `
               <div class="space-y-3">
@@ -1628,40 +1635,40 @@
                     <div class="flex items-start justify-between gap-2">
                       <div>
                         <h3 class="text-sm font-bold text-sage-900">${a.title}</h3>
-                        <p class="text-[11px] text-slate-500">${a.category} · ${a.readTime} · Saved ${a.date.slice(0, 6)}</p>
+                        <p class="text-[11px] text-slate-500">${a.category} · ${a.readTime} · Disimpan ${a.date.slice(0, 6)}</p>
                       </div>
                       <span class="text-sage-600">${Icons.bookmarkFilled}</span>
                     </div>
                     <div class="flex items-center justify-between pt-1">
-                      <button onclick="openArticle('${a.id}')" class="text-xs font-semibold text-sage-700 hover:underline">Read article →</button>
-                      <button onclick="toggleSaveArticle('${a.id}')" class="text-xs text-slate-400 hover:text-roseTint-700">Remove from saved</button>
+                      <button onclick="openArticle('${a.id}')" class="text-xs font-semibold text-sage-700 hover:underline">Baca artikel →</button>
+                      <button onclick="toggleSaveArticle('${a.id}')" class="text-xs text-slate-400 hover:text-roseTint-700">Hapus dari simpanan</button>
                     </div>
                   </div>
                 `).join('')}
               </div>
               <button onclick="navigate('education')" class="w-full py-3 rounded-2xl bg-white border border-sage-200 text-xs font-semibold text-sage-800 hover:bg-sage-50 transition">
-                Explore more articles
+                Jelajahi artikel lainnya
               </button>
             `}
           </div>
         `;
       },
 
-      // REMINDERS
+      // PENGINGAT
       reminders() {
         const editing = state.reminders.find(r => r.id === state.editingReminderId) || state.reminders[0];
         const dayChips = [
-          { k: 'M', l: 'M' }, { k: 'T', l: 'T' }, { k: 'W', l: 'W' },
-          { k: 'T2', l: 'T' }, { k: 'F', l: 'F' }, { k: 'S', l: 'S' }, { k: 'S2', l: 'S' }
+          { k: 'Sen', l: 'S' }, { k: 'Sel', l: 'S' }, { k: 'Rab', l: 'R' },
+          { k: 'Kam', l: 'K' }, { k: 'Jum', l: 'J' }, { k: 'Sab', l: 'S' }, { k: 'Min', l: 'M' }
         ];
         return `
           <div class="screen-enter space-y-5">
             <div>
               <button onclick="goBack('profile')" class="inline-flex items-center gap-1 text-[10.5px] font-semibold tracking-[0.1em] text-sage-600 uppercase">
-                ${Icons.back} <span>Self-Care / Reminders</span>
+                ${Icons.back} <span>Perawatan Diri / Pengingat</span>
               </button>
-              <h1 class="mt-1 text-[26px] font-bold text-sage-900">Gentle nudges, your way.</h1>
-              <p class="mt-0.5 text-xs text-slate-500">A little structure, without the pressure. Pause or change any reminder.</p>
+              <h1 class="mt-1 text-[26px] font-bold text-sage-900">Pengingat lembut, sesuai caramu.</h1>
+              <p class="mt-0.5 text-xs text-slate-500">Sedikit keteraturan tanpa tekanan. Jeda atau ubah pengingat kapan saja.</p>
             </div>
 
             <div class="p-4 rounded-3xl bg-white border border-sage-200/70 divide-y divide-sage-100">
@@ -1669,7 +1676,7 @@
                 <div class="py-3 first:pt-1 last:pb-1 flex items-center justify-between gap-2">
                   <button onclick="state.editingReminderId='${r.id}'; render();" class="text-left flex-1">
                     <div class="text-xs font-bold ${state.editingReminderId === r.id ? 'text-sage-600' : 'text-sage-900'}">${r.name}</div>
-                    <div class="text-[11px] text-slate-500">${r.labelTime} · ${r.detail}</div>
+                    <div class="text-[11px] text-slate-500">${r.labelTime} WIB · ${r.detail}</div>
                   </button>
                   ${renderSwitch(r.enabled, `toggleReminder('${r.id}')`)}
                 </div>
@@ -1677,18 +1684,18 @@
             </div>
 
             <div class="space-y-2.5">
-              <h2 class="text-xs font-bold text-sage-900">Edit reminder schedule</h2>
+              <h2 class="text-xs font-bold text-sage-900">Ubah jadwal pengingat</h2>
               <div class="p-4 sm:p-5 rounded-3xl bg-white border border-sage-200/70 space-y-3.5">
                 <div>
-                  <label class="block text-xs font-semibold text-sage-800 mb-1">Reminder name</label>
+                  <label class="block text-xs font-semibold text-sage-800 mb-1">Nama pengingat</label>
                   <input id="rem-name" type="text" value="${editing.name}" class="w-full px-3.5 py-2.5 rounded-xl bg-sage-50/70 border border-sage-200 text-xs text-sage-900 focus:outline-none focus:border-sage-600" />
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-sage-800 mb-1">Time · ${state.user.timezone}</label>
+                  <label class="block text-xs font-semibold text-sage-800 mb-1">Waktu · ${state.user.timezone}</label>
                   <input id="rem-time" type="time" value="${editing.time}" class="w-full px-3.5 py-2.5 rounded-xl bg-sage-50/70 border border-sage-200 text-xs text-sage-900 focus:outline-none focus:border-sage-600" />
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-sage-800 mb-1.5">Repeat on</label>
+                  <label class="block text-xs font-semibold text-sage-800 mb-1.5">Ulangi setiap</label>
                   <div class="flex justify-between gap-1.5">
                     ${dayChips.map(d => {
                       const active = editing.days.includes(d.k);
@@ -1701,27 +1708,27 @@
                   </div>
                 </div>
                 <p class="text-[11px] text-slate-400 leading-relaxed">
-                  Notification: "Time for a small pause." No personal mood or journal details.
+                  Teks notifikasi: "Waktunya jeda sejenak." Tanpa menampilkan isi jurnal atau suasana hati pribadimu.
                 </p>
               </div>
             </div>
 
             <button onclick="saveReminderEdit('${editing.id}')" class="w-full py-3.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm shadow-sm transition">
-              Save schedule
+              Simpan jadwal
             </button>
             <button onclick="addNewReminder()" class="w-full py-1 text-center text-xs font-semibold text-sage-700 hover:underline">
-              + Add a reminder
+              + Tambah pengingat baru
             </button>
           </div>
         `;
       },
 
-      // PROFESSIONAL DIRECTORY
+      // DIREKTORI PROFESIONAL
       professionals() {
-        const filters = ['All', 'Psychologists', 'Psychiatrists'];
+        const filters = ['Semua', 'Psikolog', 'Psikiater'];
         const q = state.profSearch.trim().toLowerCase();
         const list = state.professionals.filter(p => {
-          const mCat = state.profFilter === 'All' || p.category === state.profFilter;
+          const mCat = state.profFilter === 'Semua' || p.category === state.profFilter;
           const mQ = !q || p.name.toLowerCase().includes(q) || p.tags.some(t => t.toLowerCase().includes(q));
           return mCat && mQ;
         });
@@ -1730,18 +1737,18 @@
           <div class="screen-enter space-y-5">
             <div class="flex items-start justify-between">
               <div>
-                <p class="text-[10.5px] font-semibold tracking-[0.12em] text-sage-600 uppercase">Consultations / Find Support</p>
-                <h1 class="mt-1 text-[26px] font-bold text-sage-900">Support that fits you.</h1>
+                <p class="text-[10.5px] font-semibold tracking-[0.12em] text-sage-600 uppercase">Konsultasi / Cari Dukungan</p>
+                <h1 class="mt-1 text-[26px] font-bold text-sage-900">Dukungan yang pas untukmu.</h1>
               </div>
-              <button onclick="navigate('appointments')" class="p-2.5 rounded-xl bg-white border border-sage-200 text-sage-700 hover:bg-sage-50" title="My appointments">
+              <button onclick="navigate('appointments')" class="p-2.5 rounded-xl bg-white border border-sage-200 text-sage-700 hover:bg-sage-50" title="Jadwal saya">
                 ${Icons.calendar}
               </button>
             </div>
 
             <div>
-              <label class="block text-xs font-semibold text-sage-900 mb-1.5">Find a professional</label>
+              <label class="block text-xs font-semibold text-sage-900 mb-1.5">Cari tenaga profesional</label>
               <div class="relative">
-                <input type="text" value="${state.profSearch}" oninput="state.profSearch=this.value; render();" placeholder="Search name or area of support" class="w-full pl-3.5 pr-9 py-2.5 rounded-xl bg-white border border-sage-200 text-xs focus:outline-none focus:border-sage-600" />
+                <input type="text" value="${state.profSearch}" oninput="state.profSearch=this.value; render();" placeholder="Cari nama atau topik bantuan" class="w-full pl-3.5 pr-9 py-2.5 rounded-xl bg-white border border-sage-200 text-xs focus:outline-none focus:border-sage-600" />
                 <span class="absolute right-3 top-2.5 text-slate-400">${Icons.search}</span>
               </div>
               <div class="mt-2.5 flex flex-wrap gap-2">
@@ -1767,32 +1774,32 @@
                   <div class="text-xs text-slate-500">${p.tags.slice(0, 3).join(' · ')}</div>
                   <div class="flex items-center justify-between pt-2 border-t border-sage-100">
                     <div>
-                      <div class="text-xs font-bold text-sage-900">£${p.fee} / 50 min</div>
+                      <div class="text-xs font-bold text-sage-900">${formatRupiah(p.fee)} / 50 mnt</div>
                       <div class="text-[11px] text-sage-600 flex items-center gap-1 mt-0.5">${Icons.calendar} <span>${p.nextSlot}</span></div>
                     </div>
-                    <span class="text-xs font-semibold text-sage-700">View profile →</span>
+                    <span class="text-xs font-semibold text-sage-700">Lihat profil →</span>
                   </div>
                 </div>
               `).join('')}
             </div>
 
             <p class="text-[11px] text-slate-400 leading-relaxed">
-              Consultations are paid separately from Premium. Not an emergency service. For immediate danger, contact local emergency services.
+              Biaya konsultasi dibayar terpisah dari paket Premium. Layanan ini bukan untuk kondisi gawat darurat. Jika dalam bahaya segera, hubungi layanan darurat setempat.
             </p>
           </div>
         `;
       },
 
-      // PROFESSIONAL PROFILE
+      // PROFIL PROFESIONAL
       'professional-profile'() {
         const p = state.professionals.find(x => x.id === state.selectedProfId) || state.professionals[0];
         return `
           <div class="screen-enter space-y-5">
             <div>
               <button onclick="navigate('professionals')" class="inline-flex items-center gap-1 text-[10.5px] font-semibold tracking-[0.1em] text-sage-600 uppercase">
-                ${Icons.back} <span>Consultations / Professional Profile</span>
+                ${Icons.back} <span>Konsultasi / Profil Profesional</span>
               </button>
-              <h1 class="mt-1 text-[26px] font-bold text-sage-900">Meet ${p.name}</h1>
+              <h1 class="mt-1 text-[26px] font-bold text-sage-900">Kenali ${p.name}</h1>
             </div>
 
             <div class="flex items-center gap-3.5">
@@ -1805,7 +1812,7 @@
             </div>
 
             <div>
-              <h2 class="text-xs font-bold text-sage-900 mb-1.5">A little about my approach</h2>
+              <h2 class="text-xs font-bold text-sage-900 mb-1.5">Tentang pendekatan saya</h2>
               <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">"${p.quote}"</p>
               <div class="mt-3 flex flex-wrap gap-1.5">
                 ${p.tags.map(t => `<span class="px-3 py-1 rounded-full bg-white border border-sage-200 text-xs font-medium text-sage-800">${t}</span>`).join('')}
@@ -1813,7 +1820,7 @@
             </div>
 
             <div class="p-4 rounded-2xl bg-white border border-sage-200/80 space-y-1">
-              <div class="text-xs font-bold text-sage-900">Qualifications</div>
+              <div class="text-xs font-bold text-sage-900">Kualifikasi</div>
               <div class="text-xs text-slate-600">${p.degree}</div>
               <div class="text-xs text-slate-600">${p.experience}</div>
             </div>
@@ -1821,58 +1828,58 @@
             <div class="p-4 rounded-2xl bg-sage-100/90 border border-sage-200/60 flex items-center gap-3.5">
               <div class="w-10 h-10 rounded-xl bg-white text-sage-700 flex items-center justify-center shrink-0">${Icons.calendar}</div>
               <div>
-                <div class="text-xs font-bold text-sage-900">Next available: ${p.nextDateShort}</div>
-                <div class="text-xs text-sage-700">${p.nextSlot.split('·').slice(1).join('·')} · £${p.fee} / 50 min</div>
+                <div class="text-xs font-bold text-sage-900">Jadwal terdekat: ${p.nextDateShort}</div>
+                <div class="text-xs text-sage-700">${p.nextSlot.split('·').slice(1).join('·')} · ${formatRupiah(p.fee)} / 50 mnt</div>
               </div>
             </div>
 
             <button onclick="navigate('booking-slot')" class="w-full py-3.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm shadow-sm transition">
-              Choose a session
+              Pilih jadwal sesi
             </button>
 
             <p class="text-center text-[11px] text-slate-400">
-              Paid separately from your subscription. You'll review the full fee before confirming.
+              Dibayar terpisah dari langgananmu. Kamu akan melihat rincian biaya sebelum mengonfirmasi.
             </p>
           </div>
         `;
       },
 
-      // SESSION BOOKING (1 OF 3)
+      // PILIH JADWAL (1 DARI 3)
       'booking-slot'() {
         const p = state.professionals.find(x => x.id === state.selectedProfId) || state.professionals[0];
         const dates = [
-          { d: 'Wed 14', top: 'Wed', num: '14', full: 'Wed, 14 Oct 2026' },
-          { d: 'Thu 15', top: 'Thu', num: '15', full: 'Thu, 15 Oct 2026' },
-          { d: 'Fri 16', top: 'Fri', num: '16', full: 'Fri, 16 Oct 2026' },
-          { d: 'Sat 17', top: 'Sat', num: '17', full: 'Sat, 17 Oct 2026' },
-          { d: 'Sun 18', top: 'Sun', num: '18', full: 'Sun, 18 Oct 2026' },
+          { d: 'Rab 14', top: 'Rab', num: '14', full: 'Rab, 14 Okt 2026' },
+          { d: 'Kam 15', top: 'Kam', num: '15', full: 'Kam, 15 Okt 2026' },
+          { d: 'Jum 16', top: 'Jum', num: '16', full: 'Jum, 16 Okt 2026' },
+          { d: 'Sab 17', top: 'Sab', num: '17', full: 'Sab, 17 Okt 2026' },
+          { d: 'Min 18', top: 'Min', num: '18', full: 'Min, 18 Okt 2026' },
         ];
         const times = [
-          { t: '5:00 PM', r: '5:00–5:50 PM' },
-          { t: '6:30 PM', r: '6:30–7:20 PM' },
-          { t: '7:30 PM', r: '7:30–8:20 PM' },
+          { t: '17.00', r: '17.00–17.50 WIB' },
+          { t: '18.30', r: '18.30–19.20 WIB' },
+          { t: '19.30', r: '19.30–20.20 WIB' },
         ];
 
         return `
           <div class="screen-enter space-y-5">
             <div>
               <button onclick="navigate('professional-profile')" class="inline-flex items-center gap-1 text-[10.5px] font-semibold tracking-[0.1em] text-sage-600 uppercase">
-                ${Icons.back} <span>Consultations / 1 of 3 · Choose</span>
+                ${Icons.back} <span>Konsultasi / 1 dari 3 · Pilih Jadwal</span>
               </button>
-              <h1 class="mt-1 text-[26px] font-bold text-sage-900">Make time for support.</h1>
+              <h1 class="mt-1 text-[26px] font-bold text-sage-900">Luangkan waktu untuk dirimu.</h1>
             </div>
 
             <div class="p-4 rounded-2xl bg-sage-100/80 border border-sage-200/60">
               <div class="text-sm font-bold text-sage-900">${p.name} · ${p.role}</div>
-              <div class="text-xs text-sage-700 mt-0.5">50-minute session · £${p.fee}</div>
+              <div class="text-xs text-sage-700 mt-0.5">Sesi 50 menit · ${formatRupiah(p.fee)}</div>
             </div>
 
             <div>
-              <h2 class="text-xs font-bold text-sage-900 mb-2">How would you like to meet?</h2>
+              <h2 class="text-xs font-bold text-sage-900 mb-2">Bagaimana kamu ingin bertemu?</h2>
               <div class="grid grid-cols-2 gap-3">
                 ${[
-                  { id: 'Video call', sub: 'Face-to-face online', icon: Icons.video },
-                  { id: 'Voice call', sub: 'Audio only', icon: Icons.phone }
+                  { id: 'Panggilan video', sub: 'Tatap muka daring', icon: Icons.video },
+                  { id: 'Panggilan suara', sub: 'Hanya audio', icon: Icons.phone }
                 ].map(fmt => {
                   const active = state.bookingDraft.format === fmt.id;
                   return `
@@ -1893,8 +1900,8 @@
 
             <div>
               <div class="flex items-center justify-between mb-2">
-                <h2 class="text-xs font-bold text-sage-900">October 2026</h2>
-                <span class="text-xs font-semibold text-sage-600">Calendar</span>
+                <h2 class="text-xs font-bold text-sage-900">Oktober 2026</h2>
+                <span class="text-xs font-semibold text-sage-600">Kalender</span>
               </div>
               <div class="grid grid-cols-5 gap-2">
                 ${dates.map(item => {
@@ -1910,14 +1917,14 @@
             </div>
 
             <div>
-              <h2 class="text-xs font-bold text-sage-900">Available times</h2>
+              <h2 class="text-xs font-bold text-sage-900">Jam tersedia</h2>
               <p class="text-[11px] text-slate-400 mb-2">${state.user.timezone}</p>
               <div class="flex flex-wrap gap-2">
                 ${times.map(item => {
                   const active = state.bookingDraft.time === item.t;
                   return `
                     <button onclick="state.bookingDraft.time='${item.t}'; state.bookingDraft.timeRange='${item.r}'; render();" class="px-4 py-2 rounded-full text-xs font-semibold transition ${active ? 'bg-sage-600 text-white' : 'bg-white border border-sage-200 text-sage-800'}">
-                      ${item.t}
+                      ${item.t} WIB
                     </button>
                   `;
                 }).join('')}
@@ -1925,14 +1932,14 @@
             </div>
 
             <button onclick="navigate('booking-review')" class="w-full py-3.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm shadow-sm transition">
-              → Review session
+              → Tinjau sesi
             </button>
-            <p class="text-center text-[11px] text-slate-400">No payment until you review and confirm.</p>
+            <p class="text-center text-[11px] text-slate-400">Belum ada pembayaran sampai kamu meninjau dan mengonfirmasi.</p>
           </div>
         `;
       },
 
-      // BOOKING REVIEW (2 OF 3)
+      // TINJAU PEMESANAN (2 DARI 3)
       'booking-review'() {
         const p = state.professionals.find(x => x.id === state.selectedProfId) || state.professionals[0];
         const b = state.bookingDraft;
@@ -1940,15 +1947,15 @@
           <div class="screen-enter space-y-5">
             <div>
               <button onclick="navigate('booking-slot')" class="inline-flex items-center gap-1 text-[10.5px] font-semibold tracking-[0.1em] text-sage-600 uppercase">
-                ${Icons.back} <span>Consultations / 2 of 3 · Review</span>
+                ${Icons.back} <span>Konsultasi / 2 dari 3 · Tinjau</span>
               </button>
-              <h1 class="mt-1 text-[26px] font-bold text-sage-900">Before you confirm.</h1>
+              <h1 class="mt-1 text-[26px] font-bold text-sage-900">Sebelum kamu konfirmasi.</h1>
             </div>
 
             <div class="p-4 rounded-2xl bg-sage-100/80 border border-sage-200/60">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold text-sage-700">Your session</span>
-                <button onclick="navigate('booking-slot')" class="text-xs font-semibold text-sage-700 underline">Edit</button>
+                <span class="text-xs font-semibold text-sage-700">Detail sesimu</span>
+                <button onclick="navigate('booking-slot')" class="text-xs font-semibold text-sage-700 underline">Ubah</button>
               </div>
               <div class="mt-1 text-sm font-bold text-sage-900">${p.name}</div>
               <div class="text-xs text-sage-800 mt-0.5">${p.role}</div>
@@ -1957,117 +1964,117 @@
             </div>
 
             <div class="p-4 rounded-2xl bg-white border border-sage-200/80 space-y-2 text-xs">
-              <div class="font-bold text-sage-900">Fee breakdown</div>
-              <div class="flex justify-between text-slate-600"><span>50-minute consultation</span><span>£${p.fee}.00</span></div>
-              <div class="flex justify-between text-slate-600"><span>Booking fee</span><span>£0.00</span></div>
-              <div class="flex justify-between font-bold text-sage-900 pt-2 border-t border-sage-100"><span>Total · one-time payment</span><span>£${p.fee}.00</span></div>
-              <p class="text-[11px] text-slate-400">Not included in Free or Premium subscriptions.</p>
+              <div class="font-bold text-sage-900">Rincian biaya</div>
+              <div class="flex justify-between text-slate-600"><span>Konsultasi 50 menit</span><span>${formatRupiah(p.fee)}</span></div>
+              <div class="flex justify-between text-slate-600"><span>Biaya layanan</span><span>Rp0</span></div>
+              <div class="flex justify-between font-bold text-sage-900 pt-2 border-t border-sage-100"><span>Total · pembayaran sekali</span><span>${formatRupiah(p.fee)}</span></div>
+              <p class="text-[11px] text-slate-400">Tidak termasuk dalam paket Gratis atau Premium.</p>
             </div>
 
             <div class="p-4 rounded-2xl bg-white border border-sage-200/80">
               <div class="flex items-start justify-between gap-3">
                 <div>
-                  <div class="text-xs font-bold text-sage-900">Share my recent mood check-ins</div>
-                  <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Optional · Last 7 days, shared only for this session. Journal entries stay unshared.</p>
+                  <div class="text-xs font-bold text-sage-900">Bagikan catatan suasana hati terbaru</div>
+                  <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Opsional · 7 hari terakhir, dibagikan khusus untuk sesi ini. Catatan jurnal tetap bersifat pribadi.</p>
                 </div>
                 ${renderSwitch(b.shareMood, 'state.bookingDraft.shareMood=!state.bookingDraft.shareMood; render();')}
               </div>
             </div>
 
             <p class="text-xs text-slate-500 leading-relaxed">
-              Cancellation policy: cancel or reschedule free up to 24 hours before. Later cancellations may cost the full fee.
+              Kebijakan pembatalan: gratis membatalkan atau menjadwal ulang hingga 24 jam sebelumnya. Pembatalan setelahnya dapat dikenakan biaya penuh.
             </p>
 
             <label class="flex items-start gap-2.5 text-xs text-sage-900 cursor-pointer">
               <input type="checkbox" ${b.agreed ? 'checked' : ''} onchange="state.bookingDraft.agreed=this.checked; render();" class="mt-0.5 accent-sage-600" />
-              <span>I agree to the consultation terms, cancellation policy and sharing my booking details with this professional.</span>
+              <span>Saya menyetujui ketentuan konsultasi, kebijakan pembatalan, dan berbagi detail pemesanan dengan tenaga profesional ini.</span>
             </label>
 
             <button onclick="confirmBooking()" class="w-full py-3.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm shadow-sm transition">
-              Confirm booking · £${p.fee}
+              Konfirmasi jadwal · ${formatRupiah(p.fee)}
             </button>
           </div>
         `;
       },
 
-      // BOOKING SUCCESS (3 OF 3)
+      // PEMESANAN BERHASIL (3 DARI 3)
       'booking-success'() {
         const p = state.professionals.find(x => x.id === state.selectedProfId) || state.professionals[0];
         const b = state.bookingDraft;
         return `
           <div class="screen-enter space-y-5">
             <div>
-              <p class="text-[10.5px] font-semibold tracking-[0.12em] text-sage-600 uppercase">Consultations / 3 of 3 · Confirmed</p>
-              <h1 class="mt-1 text-[26px] font-bold text-sage-900">Your time is set aside.</h1>
+              <p class="text-[10.5px] font-semibold tracking-[0.12em] text-sage-600 uppercase">Konsultasi / 3 dari 3 · Terkonfirmasi</p>
+              <h1 class="mt-1 text-[26px] font-bold text-sage-900">Waktumu sudah dijadwalkan.</h1>
             </div>
 
             <div class="py-4 flex flex-col items-center text-center">
               <div class="w-16 h-16 rounded-full bg-sage-100 text-sage-600 flex items-center justify-center mb-3">
                 <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               </div>
-              <p class="text-sm font-medium text-sage-900 px-6">Taking a step toward support can be a meaningful moment.</p>
+              <p class="text-sm font-medium text-sage-900 px-6">Mengambil langkah untuk mencari dukungan adalah momen yang sangat berarti.</p>
             </div>
 
             <div class="p-4 rounded-2xl bg-white border border-sage-200/80 space-y-1">
               <div class="text-sm font-bold text-sage-900">${p.name}</div>
               <div class="text-xs text-slate-600">${b.dayFull} · ${b.timeRange}</div>
               <div class="text-xs text-slate-600">${b.format} · ${state.user.timezone}</div>
-              <div class="text-xs text-slate-500">Total paid: £${p.fee}.00 · Reference MM-2026</div>
-              <div class="text-xs text-sage-700 pt-1">Mood sharing ${b.shareMood ? 'on (last 7 days)' : 'off'} · Journal sharing off</div>
+              <div class="text-xs text-slate-500">Total dibayar: ${formatRupiah(p.fee)} · Referensi MM-2026</div>
+              <div class="text-xs text-sage-700 pt-1">Berbagi suasana hati ${b.shareMood ? 'aktif (7 hari terakhir)' : 'nonaktif'} · Berbagi jurnal nonaktif</div>
             </div>
 
             <div class="p-4 rounded-2xl bg-mist-100 border border-mist-200/60">
-              <div class="text-xs font-bold text-sage-900">Before your session</div>
+              <div class="text-xs font-bold text-sage-900">Sebelum sesi dimulai</div>
               <p class="mt-1 text-xs text-slate-600 leading-relaxed">
-                Find a comfortable, quiet place. You can join 10 minutes early to check your microphone and camera.
+                Cari tempat yang nyaman dan tenang. Kamu bisa masuk 10 menit lebih awal untuk memeriksa mikrofon dan kamera.
               </p>
             </div>
 
             <div class="space-y-2.5">
               <button onclick="navigate('appointments')" class="w-full py-3.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm shadow-sm transition">
-                View my appointments
+                Lihat jadwal konsultasiku
               </button>
-              <button onclick="showToast('Added session to your calendar')" class="w-full py-3 rounded-2xl bg-white border border-sage-200 text-sage-800 font-semibold text-xs flex items-center justify-center gap-2 hover:bg-sage-50 transition">
-                ${Icons.calendar} <span>Add to calendar</span>
+              <button onclick="showToast('Sesi berhasil ditambahkan ke kalender')" class="w-full py-3 rounded-2xl bg-white border border-sage-200 text-sage-800 font-semibold text-xs flex items-center justify-center gap-2 hover:bg-sage-50 transition">
+                ${Icons.calendar} <span>Tambahkan ke kalender</span>
               </button>
               <button onclick="navigate('home')" class="w-full py-1 text-center text-xs font-medium text-slate-500 hover:text-sage-700">
-                Back to Home
+                Kembali ke Beranda
               </button>
             </div>
           </div>
         `;
       },
 
-      // APPOINTMENTS MANAGEMENT
+      // MANAJEMEN JADWAL
       appointments() {
         const upcoming = state.appointments.filter(a => !a.past);
         const past = state.appointments.filter(a => a.past);
-        const showingUpcoming = state.appointmentsTab === 'Upcoming';
+        const showingUpcoming = state.appointmentsTab === 'Mendatang';
 
         return `
           <div class="screen-enter space-y-5">
             <div>
               <button onclick="goBack('profile')" class="inline-flex items-center gap-1 text-[10.5px] font-semibold tracking-[0.1em] text-sage-600 uppercase">
-                ${Icons.back} <span>Consultations / Appointments</span>
+                ${Icons.back} <span>Konsultasi / Jadwal Saya</span>
               </button>
-              <h1 class="mt-1 text-[26px] font-bold text-sage-900">Your time for support.</h1>
+              <h1 class="mt-1 text-[26px] font-bold text-sage-900">Waktumu untuk didukung.</h1>
             </div>
 
             <div class="flex gap-2">
-              <button onclick="state.appointmentsTab='Upcoming'; render();" class="px-4 py-1.5 rounded-full text-xs font-semibold transition ${showingUpcoming ? 'bg-sage-600 text-white' : 'bg-white border border-sage-200 text-sage-700'}">
-                Upcoming · ${upcoming.length}
+              <button onclick="state.appointmentsTab='Mendatang'; render();" class="px-4 py-1.5 rounded-full text-xs font-semibold transition ${showingUpcoming ? 'bg-sage-600 text-white' : 'bg-white border border-sage-200 text-sage-700'}">
+                Mendatang · ${upcoming.length}
               </button>
-              <button onclick="state.appointmentsTab='Past'; render();" class="px-4 py-1.5 rounded-full text-xs font-semibold transition ${!showingUpcoming ? 'bg-sage-600 text-white' : 'bg-white border border-sage-200 text-sage-700'}">
-                Past · ${past.length}
+              <button onclick="state.appointmentsTab='Selesai'; render();" class="px-4 py-1.5 rounded-full text-xs font-semibold transition ${!showingUpcoming ? 'bg-sage-600 text-white' : 'bg-white border border-sage-200 text-sage-700'}">
+                Selesai · ${past.length}
               </button>
             </div>
 
             ${showingUpcoming ? `
               ${upcoming.length === 0 ? `
                 <div class="p-6 rounded-3xl bg-white border border-sage-200/80 text-center space-y-3">
-                  <div class="text-sm font-bold text-sage-900">No upcoming sessions</div>
-                  <p class="text-xs text-slate-500">Whenever you feel ready, you can explore practitioners at your own pace.</p>
-                  <button onclick="navigate('professionals')" class="px-5 py-2.5 rounded-2xl bg-sage-600 text-white text-xs font-semibold">Find support</button>
+                  <div class="text-sm font-bold text-sage-900">Belum ada jadwal mendatang</div>
+                  <p class="text-xs text-slate-500">Kapan pun kamu merasa siap, kamu bisa mencari tenaga profesional sesuai ritmemu.</p>
+                  <button onclick="navigate('professionals')" class="px-5 py-2.5 rounded-2xl bg-sage-600 text-white text-xs font-semibold">Cari dukungan</button>
                 </div>
               ` : upcoming.map(apt => `
                 <div class="p-4 sm:p-5 rounded-3xl bg-sage-100/85 border border-sage-200/70 space-y-3">
@@ -2083,40 +2090,40 @@
                     <div>${apt.profName} · ${apt.profRole}</div>
                     <div class="flex items-center gap-1 pt-0.5 text-sage-700">
                       ${Icons.lock}
-                      <span>Mood & journal sharing ${apt.shareMood ? 'on' : 'off'} · <button onclick="navigate('privacy')" class="underline font-semibold">Manage</button></span>
+                      <span>Berbagi catatan ${apt.shareMood ? 'aktif' : 'nonaktif'} · <button onclick="navigate('privacy')" class="underline font-semibold">Atur</button></span>
                     </div>
                   </div>
-                  <button onclick="showToast('Video room opens 10 minutes before your session')" class="w-full py-2.5 rounded-xl bg-white text-sage-800 font-semibold text-xs border border-sage-200 hover:bg-sage-50 transition">
-                    Join opens ${apt.joinAt || '10 min early'}
+                  <button onclick="showToast('Ruang video dibuka 10 menit sebelum sesi dimulai')" class="w-full py-2.5 rounded-xl bg-white text-sage-800 font-semibold text-xs border border-sage-200 hover:bg-sage-50 transition">
+                    Masuk dibuka ${apt.joinAt || '10 menit lebih awal'}
                   </button>
                   <div class="flex items-center justify-between text-xs pt-0.5">
-                    <button onclick="openProfessional('${apt.profId}'); navigate('booking-slot');" class="font-semibold text-sage-700 hover:underline">Reschedule</button>
-                    <button onclick="promptCancelAppointment('${apt.id}')" class="font-semibold text-roseTint-700 hover:underline">Cancel appointment</button>
+                    <button onclick="openProfessional('${apt.profId}'); navigate('booking-slot');" class="font-semibold text-sage-700 hover:underline">Jadwalkan ulang</button>
+                    <button onclick="promptCancelAppointment('${apt.id}')" class="font-semibold text-roseTint-700 hover:underline">Batalkan jadwal</button>
                   </div>
-                  <p class="text-[11px] text-sage-700/75">Free changes before Wed, 14 Oct at 6:30 PM.</p>
+                  <p class="text-[11px] text-sage-700/75">Perubahan jadwal gratis sebelum Rab, 14 Okt pukul 18.30 WIB.</p>
                 </div>
               `).join('')}
             ` : ''}
 
             <div>
-              <h2 class="text-xs font-bold text-sage-900 mb-2.5">Recent session</h2>
+              <h2 class="text-xs font-bold text-sage-900 mb-2.5">Sesi terakhir</h2>
               ${past.map(apt => `
                 <div class="p-4 rounded-2xl bg-white border border-sage-200/80 space-y-2">
                   <div class="text-xs font-bold text-sage-900">${apt.profName} · ${apt.status}</div>
-                  <div class="text-xs text-slate-500">${apt.date} · ${apt.timeRange} · ${apt.format}<br/>50 minutes · £${apt.fee}.00</div>
+                  <div class="text-xs text-slate-500">${apt.date} · ${apt.timeRange} · ${apt.format}<br/>50 menit · ${formatRupiah(apt.fee)}</div>
                   <div class="flex items-center justify-between pt-1">
-                    <button onclick="openProfessional('${apt.profId}')" class="text-xs font-semibold text-sage-700 hover:underline">Book again →</button>
-                    <button onclick="openReceiptModal('${apt.id}')" class="text-xs text-slate-500 hover:underline">View receipt</button>
+                    <button onclick="openProfessional('${apt.profId}')" class="text-xs font-semibold text-sage-700 hover:underline">Pesan lagi →</button>
+                    <button onclick="openReceiptModal('${apt.id}')" class="text-xs text-slate-500 hover:underline">Lihat bukti bayar</button>
                   </div>
                 </div>
               `).join('')}
             </div>
 
-            <button onclick="showToast('Support team available Mon–Fri, 9am–6pm GMT')" class="w-full p-4 rounded-2xl bg-mist-100 border border-mist-200/60 flex items-center gap-3.5 text-left">
+            <button onclick="showToast('Tim bantuan tersedia Sen–Jum, 09.00–18.00 WIB')" class="w-full p-4 rounded-2xl bg-mist-100 border border-mist-200/60 flex items-center gap-3.5 text-left">
               <div class="w-10 h-10 rounded-xl bg-white/80 text-mist-700 flex items-center justify-center shrink-0">${Icons.help}</div>
               <div class="flex-1">
-                <div class="text-xs font-bold text-sage-900">Need help with a booking?</div>
-                <div class="text-[11px] text-mist-700">Contact support · Booking questions only</div>
+                <div class="text-xs font-bold text-sage-900">Butuh bantuan terkait jadwal?</div>
+                <div class="text-[11px] text-mist-700">Hubungi layanan bantuan · Khusus pertanyaan pemesanan</div>
               </div>
               <span class="text-mist-700">${Icons.chevronRight}</span>
             </button>
@@ -2124,14 +2131,14 @@
         `;
       },
 
-      // PROFILE AND SETTINGS
+      // PROFIL & PENGATURAN
       profile() {
         const nextApt = state.appointments.find(a => !a.past);
         return `
           <div class="screen-enter space-y-5">
             <div>
-              <p class="text-[10.5px] font-semibold tracking-[0.12em] text-sage-600 uppercase">Profile / Account & Settings</p>
-              <h1 class="mt-1 text-[26px] font-bold text-sage-900">Make this space yours.</h1>
+              <p class="text-[10.5px] font-semibold tracking-[0.12em] text-sage-600 uppercase">Profil / Akun & Pengaturan</p>
+              <h1 class="mt-1 text-[26px] font-bold text-sage-900">Jadikan ruang ini milikmu.</h1>
             </div>
 
             <div class="p-4 sm:p-5 rounded-3xl bg-sage-100/90 border border-sage-200/60">
@@ -2142,47 +2149,47 @@
                 <div>
                   <div class="text-sm font-bold text-sage-900">${state.user.name}</div>
                   <div class="text-xs text-sage-700">${state.user.email}</div>
-                  <div class="text-[11px] font-semibold text-sage-600 mt-0.5">${state.user.plan} plan</div>
+                  <div class="text-[11px] font-semibold text-sage-600 mt-0.5">Paket ${state.user.plan}</div>
                 </div>
               </div>
               <button onclick="openEditProfileModal()" class="mt-3 text-xs font-semibold text-sage-700 hover:underline">
-                Edit personal information →
+                Ubah informasi pribadi →
               </button>
             </div>
 
             <button onclick="navigate('plans')" class="w-full p-4 rounded-2xl bg-sand-100 border border-sand-200/70 flex items-center gap-3.5 text-left hover:bg-sand-200/50 transition">
               <div class="w-10 h-10 rounded-xl bg-white/80 text-sand-700 flex items-center justify-center shrink-0">${Icons.sparkle}</div>
               <div class="flex-1">
-                <div class="text-xs font-bold text-sage-900">${state.user.plan === 'Premium' ? 'MindMate Premium is active' : 'A little more support with Premium'}</div>
-                <div class="text-[11px] text-sand-700">Unlimited journaling, insights & programs</div>
+                <div class="text-xs font-bold text-sage-900">${state.user.plan === 'Premium' ? 'MindMate Premium sedang aktif' : 'Dukungan ekstra dengan Premium'}</div>
+                <div class="text-[11px] text-sand-700">Jurnal tanpa batas, wawasan mendalam & program khusus</div>
               </div>
               <span class="text-sand-700">${Icons.chevronRight}</span>
             </button>
 
             <div>
-              <h2 class="text-xs font-bold text-sage-900 mb-2">Your self-care</h2>
+              <h2 class="text-xs font-bold text-sage-900 mb-2">Perawatan dirimu</h2>
               <div class="rounded-2xl bg-white border border-sage-200/80 divide-y divide-sage-100 overflow-hidden">
                 <button onclick="navigate('goals')" class="w-full p-4 flex items-center gap-3.5 text-left hover:bg-sage-50/70 transition">
                   <div class="w-9 h-9 rounded-xl bg-sage-50 text-sage-700 flex items-center justify-center">${Icons.sprout}</div>
                   <div class="flex-1 min-w-0">
-                    <div class="text-xs font-bold text-sage-900">Self-care goals</div>
-                    <div class="text-[11px] text-slate-500 truncate">${state.user.goals.join(' · ') || 'Choose your focus'}</div>
+                    <div class="text-xs font-bold text-sage-900">Tujuan perawatan diri</div>
+                    <div class="text-[11px] text-slate-500 truncate">${state.user.goals.join(' · ') || 'Pilih fokusmu'}</div>
                   </div>
                   <span class="text-slate-400">${Icons.chevronRight}</span>
                 </button>
                 <button onclick="navigate('reminders')" class="w-full p-4 flex items-center gap-3.5 text-left hover:bg-sage-50/70 transition">
                   <div class="w-9 h-9 rounded-xl bg-sage-50 text-sage-700 flex items-center justify-center">${Icons.bell}</div>
                   <div class="flex-1">
-                    <div class="text-xs font-bold text-sage-900">Reminder schedules</div>
-                    <div class="text-[11px] text-slate-500">Breaks, reflection and relaxation</div>
+                    <div class="text-xs font-bold text-sage-900">Jadwal pengingat</div>
+                    <div class="text-[11px] text-slate-500">Jeda layar, refleksi dan relaksasi</div>
                   </div>
                   <span class="text-slate-400">${Icons.chevronRight}</span>
                 </button>
                 <button onclick="navigate('appointments')" class="w-full p-4 flex items-center gap-3.5 text-left hover:bg-sage-50/70 transition">
                   <div class="w-9 h-9 rounded-xl bg-sage-50 text-sage-700 flex items-center justify-center">${Icons.calendar}</div>
                   <div class="flex-1">
-                    <div class="text-xs font-bold text-sage-900">My appointments</div>
-                    <div class="text-[11px] text-slate-500">${nextApt ? `Next: ${nextApt.date} · ${nextApt.timeRange.split('–')[0]}` : 'No upcoming sessions'}</div>
+                    <div class="text-xs font-bold text-sage-900">Jadwal konsultasiku</div>
+                    <div class="text-[11px] text-slate-500">${nextApt ? `Berikutnya: ${nextApt.date} · ${nextApt.timeRange.split('–')[0]} WIB` : 'Belum ada sesi mendatang'}</div>
                   </div>
                   <span class="text-slate-400">${Icons.chevronRight}</span>
                 </button>
@@ -2190,119 +2197,119 @@
             </div>
 
             <div>
-              <h2 class="text-xs font-bold text-sage-900 mb-2">Notifications</h2>
+              <h2 class="text-xs font-bold text-sage-900 mb-2">Notifikasi</h2>
               <div class="p-4 rounded-2xl bg-white border border-sage-200/80 divide-y divide-sage-100">
                 <div class="pb-3 flex items-center justify-between gap-2">
                   <div>
-                    <div class="text-xs font-bold text-sage-900">Self-care reminders</div>
-                    <div class="text-[11px] text-slate-500">Gentle nudges at your chosen times</div>
+                    <div class="text-xs font-bold text-sage-900">Pengingat perawatan diri</div>
+                    <div class="text-[11px] text-slate-500">Pengingat lembut di waktu pilihanmu</div>
                   </div>
                   ${renderSwitch(state.user.notifSelfCare, 'state.user.notifSelfCare=!state.user.notifSelfCare; render();')}
                 </div>
                 <div class="pt-3 flex items-center justify-between gap-2">
                   <div>
-                    <div class="text-xs font-bold text-sage-900">Wellness emails</div>
-                    <div class="text-[11px] text-slate-500">Optional tips and product updates</div>
+                    <div class="text-xs font-bold text-sage-900">Email kesehatan mental</div>
+                    <div class="text-[11px] text-slate-500">Tips pilihan dan pembaruan fitur (opsional)</div>
                   </div>
                   ${renderSwitch(state.user.notifEmails, 'state.user.notifEmails=!state.user.notifEmails; render();')}
                 </div>
               </div>
-              <p class="mt-1.5 text-[11px] text-slate-400">Booking updates are managed per appointment.</p>
+              <p class="mt-1.5 text-[11px] text-slate-400">Notifikasi konsultasi diatur pada masing-masing jadwal.</p>
             </div>
 
             <div>
-              <h2 class="text-xs font-bold text-sage-900 mb-2">Privacy & account</h2>
+              <h2 class="text-xs font-bold text-sage-900 mb-2">Privasi & akun</h2>
               <div class="rounded-2xl bg-white border border-sage-200/80 divide-y divide-sage-100 overflow-hidden">
                 <button onclick="navigate('privacy')" class="w-full p-4 flex items-center gap-3.5 text-left hover:bg-sage-50/70 transition">
                   <div class="w-9 h-9 rounded-xl bg-sage-50 text-sage-700 flex items-center justify-center">${Icons.sliders}</div>
                   <div class="flex-1">
-                    <div class="text-xs font-bold text-sage-900">Privacy controls</div>
-                    <div class="text-[11px] text-slate-500">Sharing, permissions and your data</div>
+                    <div class="text-xs font-bold text-sage-900">Kontrol privasi</div>
+                    <div class="text-[11px] text-slate-500">Berbagi data, izin perangkat dan datamu</div>
                   </div>
                   <span class="text-slate-400">${Icons.chevronRight}</span>
                 </button>
                 <button onclick="openEditProfileModal()" class="w-full p-4 flex items-center gap-3.5 text-left hover:bg-sage-50/70 transition">
                   <div class="w-9 h-9 rounded-xl bg-sage-50 text-sage-700 flex items-center justify-center">${Icons.settings}</div>
                   <div class="flex-1">
-                    <div class="text-xs font-bold text-sage-900">Account settings</div>
-                    <div class="text-[11px] text-slate-500">Password · Timezone: ${state.user.timezone}</div>
+                    <div class="text-xs font-bold text-sage-900">Pengaturan akun</div>
+                    <div class="text-[11px] text-slate-500">Kata sandi · Zona waktu: ${state.user.timezone}</div>
                   </div>
                   <span class="text-slate-400">${Icons.chevronRight}</span>
                 </button>
                 <button onclick="openAboutModal()" class="w-full p-4 flex items-center gap-3.5 text-left hover:bg-sage-50/70 transition">
                   <div class="w-9 h-9 rounded-xl bg-sage-50 text-sage-700 flex items-center justify-center">${Icons.help}</div>
                   <div class="flex-1">
-                    <div class="text-xs font-bold text-sage-900">Help & about MindMate</div>
-                    <div class="text-[11px] text-slate-500">Self-care support, not a substitute for care</div>
+                    <div class="text-xs font-bold text-sage-900">Bantuan & tentang MindMate</div>
+                    <div class="text-[11px] text-slate-500">Dukungan perawatan diri, bukan layanan darurat</div>
                   </div>
                   <span class="text-slate-400">${Icons.chevronRight}</span>
                 </button>
               </div>
             </div>
 
-            <button onclick="navigate('welcome'); showToast('Logged out cleanly');" class="w-full py-2 text-center text-xs font-semibold text-sage-700 hover:underline">
-              Log out
+            <button onclick="navigate('welcome'); showToast('Berhasil keluar dari akun');" class="w-full py-2 text-center text-xs font-semibold text-sage-700 hover:underline">
+              Keluar
             </button>
           </div>
         `;
       },
 
-      // PRIVACY CONTROLS
+      // KONTROL PRIVASI
       privacy() {
         const pr = state.privacy;
         return `
           <div class="screen-enter space-y-5">
             <div>
               <button onclick="goBack('profile')" class="inline-flex items-center gap-1 text-[10.5px] font-semibold tracking-[0.1em] text-sage-600 uppercase">
-                ${Icons.back} <span>Profile / Privacy Controls</span>
+                ${Icons.back} <span>Profil / Kontrol Privasi</span>
               </button>
-              <h1 class="mt-1 text-[26px] font-bold text-sage-900 leading-tight">Your feelings. Your choice.</h1>
+              <h1 class="mt-1 text-[26px] font-bold text-sage-900 leading-tight">Perasaanmu, pilihanmu.</h1>
             </div>
 
             <div class="p-4 rounded-2xl bg-sage-100/90 border border-sage-200/60 space-y-1.5">
               <div class="text-sage-700">${Icons.lock}</div>
               <p class="text-xs text-sage-900 leading-relaxed">
-                Mood notes and journals aren't shared with professionals by default. Each session asks for a separate choice.
+                Catatan suasana hati dan jurnal tidak dibagikan ke tenaga profesional secara otomatis. Setiap sesi akan meminta persetujuan terpisah.
               </p>
             </div>
 
             <div>
-              <h2 class="text-xs font-bold text-sage-900 mb-2">Sharing & consent</h2>
+              <h2 class="text-xs font-bold text-sage-900 mb-2">Berbagi & persetujuan</h2>
               <div class="p-4 rounded-2xl bg-white border border-sage-200/80 space-y-3.5">
                 <div class="flex items-start justify-between gap-3">
                   <div>
-                    <div class="text-xs font-bold text-sage-900">Personalized recommendations</div>
-                    <p class="text-xs text-slate-500 mt-0.5">Use my check-ins to suggest self-care content. Optional; change anytime.</p>
+                    <div class="text-xs font-bold text-sage-900">Rekomendasi personal</div>
+                    <p class="text-xs text-slate-500 mt-0.5">Gunakan catatan suasana hatiku untuk menyarankan konten perawatan diri. Opsional dan bisa diubah kapan saja.</p>
                   </div>
                   ${renderSwitch(pr.personalizedRecs, 'state.privacy.personalizedRecs=!state.privacy.personalizedRecs; render();')}
                 </div>
                 <div class="pt-3 border-t border-sage-100 flex items-start justify-between gap-3">
                   <div>
-                    <div class="text-xs font-bold text-sage-900">Optional usage analytics</div>
-                    <p class="text-xs text-slate-500 mt-0.5">Share app-usage events, not journal text or mood notes, to help improve MindMate.</p>
+                    <div class="text-xs font-bold text-sage-900">Analitik penggunaan opsional</div>
+                    <p class="text-xs text-slate-500 mt-0.5">Bagikan data penggunaan aplikasi (bukan isi jurnal atau catatan perasaan) untuk membantu pengembangan MindMate.</p>
                   </div>
                   ${renderSwitch(pr.usageAnalytics, 'state.privacy.usageAnalytics=!state.privacy.usageAnalytics; render();')}
                 </div>
                 <button onclick="navigate('appointments')" class="pt-1 text-xs font-semibold text-sage-700 hover:underline block">
-                  Review consultation sharing permissions →
+                  Tinjau izin berbagi untuk konsultasi →
                 </button>
               </div>
             </div>
 
             <div>
-              <h2 class="text-xs font-bold text-sage-900 mb-2">On your device</h2>
+              <h2 class="text-xs font-bold text-sage-900 mb-2">Di perangkatmu</h2>
               <div class="p-4 rounded-2xl bg-white border border-sage-200/80 space-y-3.5">
                 <div class="flex items-start justify-between gap-3">
                   <div>
-                    <div class="text-xs font-bold text-sage-900">Require device unlock</div>
-                    <p class="text-xs text-slate-500 mt-0.5">Ask for your device passcode or biometrics when opening MindMate.</p>
+                    <div class="text-xs font-bold text-sage-900">Kunci layar saat membuka aplikasi</div>
+                    <p class="text-xs text-slate-500 mt-0.5">Minta PIN atau biometrik perangkat setiap kali membuka MindMate.</p>
                   </div>
                   ${renderSwitch(pr.deviceUnlock, 'state.privacy.deviceUnlock=!state.privacy.deviceUnlock; render();')}
                 </div>
                 <div class="pt-3 border-t border-sage-100 flex items-start justify-between gap-3">
                   <div>
-                    <div class="text-xs font-bold text-sage-900">Show notification details</div>
-                    <p class="text-xs text-slate-500 mt-0.5">Off: reminders use a generic message, with no mood or journal details.</p>
+                    <div class="text-xs font-bold text-sage-900">Tampilkan detail notifikasi</div>
+                    <p class="text-xs text-slate-500 mt-0.5">Jika nonaktif: pengingat hanya menampilkan pesan umum tanpa detail suasana hati atau jurnal.</p>
                   </div>
                   ${renderSwitch(pr.notifDetails, 'state.privacy.notifDetails=!state.privacy.notifDetails; render();')}
                 </div>
@@ -2310,79 +2317,79 @@
             </div>
 
             <div>
-              <h2 class="text-xs font-bold text-sage-900 mb-2">Manage your data</h2>
+              <h2 class="text-xs font-bold text-sage-900 mb-2">Kelola datamu</h2>
               <div class="rounded-2xl bg-white border border-sage-200/80 divide-y divide-sage-100 overflow-hidden">
                 <button onclick="exportUserData()" class="w-full p-4 flex items-center gap-3.5 text-left hover:bg-sage-50 transition">
                   <div class="w-9 h-9 rounded-xl bg-sage-50 text-sage-700 flex items-center justify-center">${Icons.download}</div>
                   <div class="flex-1">
-                    <div class="text-xs font-bold text-sage-900">Download my data</div>
-                    <div class="text-[11px] text-slate-500">Request a copy of entries and check-ins</div>
+                    <div class="text-xs font-bold text-sage-900">Unduh data saya</div>
+                    <div class="text-[11px] text-slate-500">Salin seluruh catatan jurnal dan suasana hati</div>
                   </div>
                   <span class="text-slate-400">${Icons.chevronRight}</span>
                 </button>
                 <button onclick="openDeleteDataModal()" class="w-full p-4 flex items-center gap-3.5 text-left hover:bg-roseTint-100/40 transition">
                   <div class="w-9 h-9 rounded-xl bg-sage-50 text-sage-700 flex items-center justify-center">${Icons.trash}</div>
                   <div class="flex-1">
-                    <div class="text-xs font-bold text-sage-900">Delete entries or account</div>
-                    <div class="text-[11px] text-slate-500">Choose what to remove before confirming</div>
+                    <div class="text-xs font-bold text-sage-900">Hapus catatan atau akun</div>
+                    <div class="text-[11px] text-slate-500">Pilih apa yang ingin dihapus sebelum mengonfirmasi</div>
                   </div>
                   <span class="text-slate-400">${Icons.chevronRight}</span>
                 </button>
               </div>
             </div>
 
-            <button onclick="showToast('Privacy choices saved')" class="w-full py-3.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm shadow-sm transition">
-              Save privacy choices
+            <button onclick="showToast('Pilihan privasi berhasil disimpan')" class="w-full py-3.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm shadow-sm transition">
+              Simpan pilihan privasi
             </button>
             <p class="text-[11px] text-slate-400 leading-relaxed">
-              Read our Privacy Notice for how data is used and retained. Turning off consent does not delete past data.
+              Baca Kebijakan Privasi kami untuk mengetahui bagaimana data digunakan dan disimpan. Menonaktifkan izin tidak menghapus catatan lama.
             </p>
           </div>
         `;
       },
 
-      // FREE AND PREMIUM PLANS
+      // PAKET GRATIS & PREMIUM
       plans() {
         const isYearly = state.user.billingCycle === 'yearly';
-        const priceLabel = isYearly ? '£59.99' : '£7.99';
-        const periodSub = isYearly ? 'per year · Save 37%' : 'per month · Billed monthly';
-        const ctaPrice = isYearly ? '£59.99/yr' : '£7.99/mo';
+        const priceLabel = isYearly ? 'Rp599.000' : 'Rp79.000';
+        const periodSub = isYearly ? 'per tahun · Hemat 37%' : 'per bulan · Ditagih bulanan';
+        const ctaPrice = isYearly ? 'Rp599.000/thn' : 'Rp79.000/bln';
 
         const rows = [
-          ['Journaling', 'Daily entry', 'Unlimited'],
-          ['Self-care content', 'Core articles', 'Personalized'],
-          ['Mood insights', 'Calendar & chart', 'Detailed patterns'],
-          ['Relaxation', 'Core sessions', 'Extra programs'],
-          ['Reminders', 'Set schedules', 'Tailored suggestions'],
+          ['Jurnal', 'Catatan harian', 'Tanpa batas'],
+          ['Konten edukasi', 'Artikel utama', 'Dipersonalisasi'],
+          ['Wawasan mood', 'Kalender & grafik', 'Pola mendalam'],
+          ['Relaksasi', 'Sesi dasar', 'Program ekstra'],
+          ['Pengingat', 'Jadwal mandiri', 'Saran otomatis'],
         ];
 
         return `
           <div class="screen-enter space-y-5">
             <div>
               <button onclick="goBack('profile')" class="inline-flex items-center gap-1 text-[10.5px] font-semibold tracking-[0.1em] text-sage-600 uppercase">
-                ${Icons.back} <span>MindMate / Free & Premium</span>
+                ${Icons.back} <span>MindMate / Gratis & Premium</span>
               </button>
-              <h1 class="mt-1 text-[26px] font-bold text-sage-900">More room for self-care.</h1>
+              <h1 class="mt-1 text-[26px] font-bold text-sage-900">Ruang lebih luas untuk merawat diri.</h1>
             </div>
 
-            <p class="text-xs sm:text-sm text-slate-600">Start with Free. Choose Premium if a little more support feels right for you. Consultations are paid separately on every plan.</p>
+            <p class="text-xs sm:text-sm text-slate-600">Mulai dengan paket Gratis. Pilih Premium jika kamu merasa butuh dukungan lebih. Konsultasi dibayar terpisah di semua paket.</p>
 
             <div class="flex gap-2">
               <button onclick="state.user.billingCycle='monthly'; render();" class="px-4 py-1.5 rounded-full text-xs font-semibold transition ${!isYearly ? 'bg-sage-600 text-white' : 'bg-white border border-sage-200 text-sage-700'}">
-                Monthly · £7.99
+                Bulanan · Rp79.000
               </button>
               <button onclick="state.user.billingCycle='yearly'; render();" class="px-4 py-1.5 rounded-full text-xs font-semibold transition ${isYearly ? 'bg-sage-600 text-white' : 'bg-white border border-sage-200 text-sage-700'}">
-                Yearly · £59.99
+                Tahunan · Rp599.000
               </button>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
               <div class="p-4 rounded-2xl bg-white border border-sage-200 flex flex-col justify-between">
                 <div>
-                  <div class="text-xs font-bold text-sage-900">Free</div>
-                  <div class="mt-1 text-2xl font-display font-bold text-sage-900">£0</div>
+                  <div class="text-xs font-bold text-sage-900">Gratis</div>
+                  <div class="mt-1 text-2xl font-display font-bold text-sage-900">Rp0</div>
                 </div>
-                <p class="mt-3 text-xs text-slate-500 leading-snug">Your everyday self-care essentials</p>
+                <p class="mt-3 text-xs text-slate-500 leading-snug">Fitur esensial perawatan dirimu sehari-hari</p>
               </div>
               <div class="p-4 rounded-2xl bg-sage-100/90 border-2 border-sage-600 flex flex-col justify-between">
                 <div>
@@ -2390,7 +2397,7 @@
                     <span class="text-xs font-bold text-sage-900">Premium</span>
                     <span class="w-4 h-4 rounded-full bg-sage-600 text-white flex items-center justify-center">${Icons.check}</span>
                   </div>
-                  <div class="mt-1 text-2xl font-display font-bold text-sage-900">${priceLabel}</div>
+                  <div class="mt-1 text-xl sm:text-2xl font-display font-bold text-sage-900">${priceLabel}</div>
                 </div>
                 <p class="mt-3 text-xs text-sage-800 leading-snug">${periodSub}</p>
               </div>
@@ -2398,8 +2405,8 @@
 
             <div class="p-4 rounded-2xl bg-white border border-sage-200/80">
               <div class="grid grid-cols-3 text-[10.5px] font-bold text-slate-400 uppercase pb-2 border-b border-sage-100">
-                <span>What's included</span>
-                <span>Free</span>
+                <span>Yang didapat</span>
+                <span>Gratis</span>
                 <span class="text-sage-700">Premium</span>
               </div>
               <div class="divide-y divide-sage-100 text-xs">
@@ -2413,17 +2420,17 @@
               </div>
             </div>
 
-            <button onclick="state.user.plan='Premium'; render(); showToast('Upgraded to Premium (${ctaPrice})');" class="w-full py-3.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm shadow-sm transition">
-              ${state.user.plan === 'Premium' ? 'Premium Active ✓' : `Choose Premium · ${ctaPrice}`}
+            <button onclick="state.user.plan='Premium'; render(); showToast('Berhasil beralih ke Premium (${ctaPrice})');" class="w-full py-3.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm shadow-sm transition">
+              ${state.user.plan === 'Premium' ? 'Paket Premium Aktif ✓' : `Pilih Premium · ${ctaPrice}`}
             </button>
 
             <p class="text-center text-[11px] text-slate-400 leading-relaxed">
-              Subscription renews ${isYearly ? 'yearly' : 'monthly'} until canceled. Manage or cancel anytime in Account settings.
+              Langganan diperpanjang ${isYearly ? 'setiap tahun' : 'setiap bulan'} hingga dibatalkan. Kelola atau batalkan kapan saja di Pengaturan Akun.
             </p>
             <div class="text-center text-xs font-semibold text-sage-700">
-              <button onclick="state.user.plan='Free'; render(); showToast('Staying on Free plan');" class="hover:underline">Stay on Free</button>
+              <button onclick="state.user.plan='Gratis'; render(); showToast('Tetap menggunakan paket Gratis');" class="hover:underline">Tetap di Gratis</button>
               <span class="mx-2 text-slate-300">·</span>
-              <button onclick="showToast('Subscription status checked')" class="hover:underline">Restore subscription</button>
+              <button onclick="showToast('Status langganan berhasil diperiksa')" class="hover:underline">Pulihkan langganan</button>
             </div>
           </div>
         `;
@@ -2477,17 +2484,17 @@
     }
 
     function saveMoodCheckin() {
-      const scoreMap = { Low: 1, Tense: 2, Okay: 3, Good: 4, Great: 5 };
+      const scoreMap = { Rendah: 1, Tegang: 2, Biasa: 3, Baik: 4, Hebat: 5 };
       const topicPrefix = state.moodDraft.topics.length ? `${state.moodDraft.topics.join(', ')} · ` : '';
       state.moodLogs[13] = {
         mood: state.moodDraft.mood,
         score: scoreMap[state.moodDraft.mood] || 3,
         topics: [...state.moodDraft.topics],
-        note: topicPrefix + (state.moodDraft.note || 'Checked in today.')
+        note: topicPrefix + (state.moodDraft.note || 'Mencatat perasaan hari ini.')
       };
       state.selectedMoodDay = 13;
       navigate('mood-history');
-      showToast(`Saved "${state.moodDraft.mood}" check-in`);
+      showToast(`Catatan suasana hati "${state.moodDraft.mood}" tersimpan`);
     }
 
     function toggleJournalSearch() {
@@ -2502,9 +2509,9 @@
 
     function insertJournalStarter(chip) {
       const starters = {
-        'One small win': '\n\nOne small win today was ',
-        'What I need': '\n\nRight now, what I most need is ',
-        'Gratitude': '\n\nI feel quietly grateful for ',
+        'Satu hal baik': '\n\nSatu hal baik yang terjadi hari ini adalah ',
+        'Yang kubutuhkan': '\n\nSaat ini, hal yang paling kubutuhkan adalah ',
+        'Rasa syukur': '\n\nAku diam-diam bersyukur untuk ',
       };
       state.journalDraft.body += starters[chip] || '';
       render();
@@ -2514,21 +2521,21 @@
       state.journalDraft.body = val;
       const words = val.trim() ? val.trim().split(/\s+/).length : 0;
       const el = document.getElementById('journal-word-count');
-      if (el) el.textContent = `${words} words · Not saved yet`;
+      if (el) el.textContent = `${words} kata · Belum disimpan`;
     }
 
     function saveJournalEntry() {
-      const title = state.journalDraft.title.trim() || 'Untitled reflection';
-      const body = state.journalDraft.body.trim() || 'A quiet moment to check in.';
+      const title = state.journalDraft.title.trim() || 'Refleksi tanpa judul';
+      const body = state.journalDraft.body.trim() || 'Momen tenang untuk menyapa diri sendiri.';
       state.journals.unshift({
         id: 'j-' + Date.now(),
-        date: 'TUE, 13 OCT',
+        date: 'SEL, 13 OKT',
         title,
         body,
-        mood: `Feeling ${(state.moodLogs[13]?.mood || 'okay').toLowerCase()}`
+        mood: `Merasa ${(state.moodLogs[13]?.mood || 'biasa').toLowerCase()}`
       });
       navigate('journal-history');
-      showToast('Your reflection is saved privately');
+      showToast('Refleksimu tersimpan secara pribadi');
     }
 
     function openJournalEntry(id) {
@@ -2542,8 +2549,8 @@
           </div>
           <h3 class="text-base font-bold text-sage-900">${entry.title}</h3>
           <p class="text-xs text-slate-600 leading-relaxed whitespace-pre-line">${entry.body}</p>
-          <div class="text-[11px] text-sage-700 font-medium">${entry.mood} · Private reflection</div>
-          <button onclick="closeModal()" class="w-full mt-2 py-2.5 rounded-xl bg-sage-600 text-white text-xs font-semibold">Close</button>
+          <div class="text-[11px] text-sage-700 font-medium">${entry.mood} · Catatan pribadi</div>
+          <button onclick="closeModal()" class="w-full mt-2 py-2.5 rounded-xl bg-sage-600 text-white text-xs font-semibold">Tutup</button>
         </div>
       `);
     }
@@ -2553,13 +2560,13 @@
         <div class="space-y-3 text-center">
           <div class="w-12 h-12 mx-auto rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center">${Icons.relax}</div>
           <h3 class="text-base font-bold text-sage-900">${title}</h3>
-          <p class="text-xs text-slate-500">Settle into a comfortable seat. Guided calm session ready.</p>
+          <p class="text-xs text-slate-500">Cari posisi duduk yang nyaman. Sesi relaksasi terpandu siap dimulai.</p>
           <div class="w-full h-1.5 bg-sage-100 rounded-full overflow-hidden">
             <div class="h-full w-1/3 bg-sage-600 rounded-full"></div>
           </div>
           <div class="flex gap-2 pt-2">
-            <button onclick="closeModal(); navigate('breathing-session');" class="flex-1 py-2.5 rounded-xl bg-sage-600 text-white text-xs font-semibold">Start Breathing</button>
-            <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl bg-sage-50 text-sage-800 text-xs font-semibold border border-sage-200">Close</button>
+            <button onclick="closeModal(); navigate('breathing-session');" class="flex-1 py-2.5 rounded-xl bg-sage-600 text-white text-xs font-semibold">Mulai Napas</button>
+            <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl bg-sage-50 text-sage-800 text-xs font-semibold border border-sage-200">Tutup</button>
           </div>
         </div>
       `);
@@ -2574,10 +2581,10 @@
       const idx = state.savedArticleIds.indexOf(id);
       if (idx > -1) {
         state.savedArticleIds.splice(idx, 1);
-        showToast('Removed from saved articles');
+        showToast('Dihapus dari artikel tersimpan');
       } else {
         state.savedArticleIds.push(id);
-        showToast('Article saved to your library');
+        showToast('Artikel disimpan ke pustakamu');
       }
       render();
     }
@@ -2587,7 +2594,7 @@
       if (r) {
         r.enabled = !r.enabled;
         render();
-        showToast(`${r.name}: ${r.enabled ? 'On' : 'Paused'}`);
+        showToast(`${r.name}: ${r.enabled ? 'Aktif' : 'Dijeda'}`);
       }
     }
 
@@ -2608,29 +2615,26 @@
       if (nameEl && nameEl.value.trim()) r.name = nameEl.value.trim();
       if (timeEl && timeEl.value) {
         r.time = timeEl.value;
-        const [hh, mm] = timeEl.value.split(':').map(Number);
-        const ampm = hh >= 12 ? 'PM' : 'AM';
-        const h12 = hh % 12 || 12;
-        r.labelTime = `${h12}:${String(mm).padStart(2, '0')} ${ampm}`;
+        r.labelTime = timeEl.value.replace(':', '.');
       }
       render();
-      showToast('Reminder schedule saved');
+      showToast('Jadwal pengingat tersimpan');
     }
 
     function addNewReminder() {
       const newId = 'r-' + Date.now();
       state.reminders.push({
         id: newId,
-        name: 'Afternoon stretch',
+        name: 'Peregangan sore',
         time: '15:00',
-        labelTime: '3:00 PM',
-        detail: 'Mon–Fri · 3 minutes',
-        days: ['M','T','W','T2','F'],
+        labelTime: '15.00',
+        detail: 'Sen–Jum · 3 menit',
+        days: ['Sen','Sel','Rab','Kam','Jum'],
         enabled: true
       });
       state.editingReminderId = newId;
       render();
-      showToast('Added gentle reminder');
+      showToast('Pengingat baru ditambahkan');
     }
 
     function openProfessional(id) {
@@ -2651,10 +2655,10 @@
         profRole: p.role,
         date: b.dayFull.replace(' 2026', ''),
         timeRange: b.timeRange,
-        joinAt: `${b.day} · 10 min early`,
+        joinAt: `${b.day} · 10 menit lebih awal`,
         format: b.format,
         fee: p.fee,
-        status: 'Confirmed',
+        status: 'Terkonfirmasi',
         shareMood: b.shareMood,
         past: false
       });
@@ -2664,13 +2668,13 @@
     function promptCancelAppointment(id) {
       openModal(`
         <div class="space-y-3">
-          <h3 class="text-base font-bold text-sage-900">Cancel this session?</h3>
+          <h3 class="text-base font-bold text-sage-900">Batalkan sesi ini?</h3>
           <p class="text-xs text-slate-600 leading-relaxed">
-            Free cancellation applies up to 24 hours before the session. You can always book again whenever you feel ready.
+            Pembatalan gratis berlaku hingga 24 jam sebelum sesi dimulai. Kamu selalu bisa menjadwalkan ulang kapan pun kamu siap.
           </p>
           <div class="flex gap-2 pt-1">
-            <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl bg-sage-50 text-sage-800 text-xs font-semibold border border-sage-200">Keep session</button>
-            <button onclick="cancelAppointment('${id}')" class="flex-1 py-2.5 rounded-xl bg-roseTint-700 text-white text-xs font-semibold">Yes, cancel</button>
+            <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl bg-sage-50 text-sage-800 text-xs font-semibold border border-sage-200">Pertahankan sesi</button>
+            <button onclick="cancelAppointment('${id}')" class="flex-1 py-2.5 rounded-xl bg-roseTint-700 text-white text-xs font-semibold">Ya, batalkan</button>
           </div>
         </div>
       `);
@@ -2680,7 +2684,7 @@
       state.appointments = state.appointments.filter(a => a.id !== id);
       closeModal();
       render();
-      showToast('Appointment canceled');
+      showToast('Jadwal berhasil dibatalkan');
     }
 
     function openReceiptModal(id) {
@@ -2688,15 +2692,15 @@
       if (!apt) return;
       openModal(`
         <div class="space-y-3">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-sage-600">Receipt · MM-2026-08</div>
+          <div class="text-[10px] font-bold uppercase tracking-wider text-sage-600">Bukti Bayar · MM-2026-08</div>
           <h3 class="text-base font-bold text-sage-900">${apt.profName}</h3>
           <div class="text-xs text-slate-600 space-y-1 border-y border-sage-100 py-3">
-            <div class="flex justify-between"><span>Date</span><span class="font-medium text-sage-900">${apt.date} · ${apt.timeRange}</span></div>
-            <div class="flex justify-between"><span>Format</span><span class="font-medium text-sage-900">${apt.format} (50 min)</span></div>
-            <div class="flex justify-between"><span>Status</span><span class="font-medium text-sage-700">Paid</span></div>
-            <div class="flex justify-between pt-1 font-bold text-sage-900"><span>Total</span><span>£${apt.fee}.00</span></div>
+            <div class="flex justify-between"><span>Tanggal</span><span class="font-medium text-sage-900">${apt.date} · ${apt.timeRange}</span></div>
+            <div class="flex justify-between"><span>Format</span><span class="font-medium text-sage-900">${apt.format} (50 mnt)</span></div>
+            <div class="flex justify-between"><span>Status</span><span class="font-medium text-sage-700">Lunas</span></div>
+            <div class="flex justify-between pt-1 font-bold text-sage-900"><span>Total</span><span>${formatRupiah(apt.fee)}</span></div>
           </div>
-          <button onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-sage-600 text-white text-xs font-semibold">Done</button>
+          <button onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-sage-600 text-white text-xs font-semibold">Selesai</button>
         </div>
       `);
     }
@@ -2704,9 +2708,9 @@
     function openEditProfileModal() {
       openModal(`
         <div class="space-y-3">
-          <h3 class="text-base font-bold text-sage-900">Edit personal information</h3>
+          <h3 class="text-base font-bold text-sage-900">Ubah informasi pribadi</h3>
           <div>
-            <label class="block text-xs font-semibold text-sage-900 mb-1">Full name</label>
+            <label class="block text-xs font-semibold text-sage-900 mb-1">Nama lengkap</label>
             <input id="edit-prof-name" type="text" value="${state.user.name}" class="w-full px-3 py-2 rounded-xl border border-sage-200 text-xs" />
           </div>
           <div>
@@ -2714,8 +2718,8 @@
             <input id="edit-prof-email" type="email" value="${state.user.email}" class="w-full px-3 py-2 rounded-xl border border-sage-200 text-xs" />
           </div>
           <div class="flex gap-2 pt-1">
-            <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl bg-sage-50 text-sage-800 text-xs font-semibold border border-sage-200">Cancel</button>
-            <button onclick="saveProfileEdits()" class="flex-1 py-2.5 rounded-xl bg-sage-600 text-white text-xs font-semibold">Save</button>
+            <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl bg-sage-50 text-sage-800 text-xs font-semibold border border-sage-200">Batal</button>
+            <button onclick="saveProfileEdits()" class="flex-1 py-2.5 rounded-xl bg-sage-600 text-white text-xs font-semibold">Simpan</button>
           </div>
         </div>
       `);
@@ -2732,50 +2736,50 @@
       if (e) state.user.email = e;
       closeModal();
       render();
-      showToast('Profile details updated');
+      showToast('Informasi profil diperbarui');
     }
 
     function openAboutModal() {
       openModal(`
         <div class="space-y-3">
-          <div class="flex items-center gap-2 text-sage-700">${Icons.sprout} <span class="text-xs font-bold uppercase tracking-wider">About MindMate</span></div>
-          <h3 class="text-base font-bold text-sage-900">A calm space for everyday self-care.</h3>
+          <div class="flex items-center gap-2 text-sage-700">${Icons.sprout} <span class="text-xs font-bold uppercase tracking-wider">Tentang MindMate</span></div>
+          <h3 class="text-base font-bold text-sage-900">Ruang tenang untuk perawatan diri sehari-hari.</h3>
           <p class="text-xs text-slate-600 leading-relaxed">
-            MindMate helps you check in with your feelings, reflect privately, practice guided breathing, and connect with licensed professionals when you need extra support.
+            MindMate membantumu mengenali perasaan, menulis refleksi pribadi, melatih pernapasan terpandu, serta terhubung dengan tenaga profesional berlisensi saat kamu membutuhkan dukungan ekstra.
           </p>
-          <p class="text-[11px] text-slate-400">MindMate supports self-care and is not an emergency medical service.</p>
-          <button onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-sage-600 text-white text-xs font-semibold">Close</button>
+          <p class="text-[11px] text-slate-400">MindMate mendukung perawatan diri dan bukan merupakan layanan medis darurat.</p>
+          <button onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-sage-600 text-white text-xs font-semibold">Tutup</button>
         </div>
       `);
     }
 
     function exportUserData() {
       const summary = JSON.stringify({
-        account: state.user.email,
-        moodLogs: state.moodLogs,
-        journals: state.journals
+        akun: state.user.email,
+        catatanSuasanaHati: state.moodLogs,
+        jurnal: state.journals
       }, null, 2);
       copyTextFallback(summary);
-      showToast('Data export copied to clipboard');
+      showToast('Salinan data berhasil disalin ke papan klip');
     }
 
     function openDeleteDataModal() {
       openModal(`
         <div class="space-y-3">
-          <h3 class="text-base font-bold text-sage-900">Remove saved entries?</h3>
+          <h3 class="text-base font-bold text-sage-900">Hapus catatan tersimpan?</h3>
           <p class="text-xs text-slate-600 leading-relaxed">
-            You can clear your saved journal reflections and check-ins on this device, or cancel to keep everything as is.
+            Kamu bisa menghapus seluruh catatan refleksi dan suasana hati di perangkat ini, atau batalkan untuk menyimpannya tetap aman.
           </p>
           <div class="flex gap-2 pt-1">
-            <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl bg-sage-50 text-sage-800 text-xs font-semibold border border-sage-200">Cancel</button>
-            <button onclick="closeModal(); state=createInitialState(); render(); showToast('Entries cleared');" class="flex-1 py-2.5 rounded-xl bg-roseTint-700 text-white text-xs font-semibold">Clear entries</button>
+            <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl bg-sage-50 text-sage-800 text-xs font-semibold border border-sage-200">Batal</button>
+            <button onclick="closeModal(); state=createInitialState(); render(); showToast('Catatan berhasil dibersihkan');" class="flex-1 py-2.5 rounded-xl bg-roseTint-700 text-white text-xs font-semibold">Hapus catatan</button>
           </div>
         </div>
       `);
     }
 
     // =========================================================================
-    // APP CHROME RENDERERS (DESKTOP SIDEBAR & MOBILE BOTTOM BAR)
+    // APP CHROME RENDERERS (SIDEBAR DESKTOP & NAVIGASI BAWAH MOBILE)
     // =========================================================================
 
     function renderDesktopSidebar() {
@@ -2793,17 +2797,17 @@
       sidebar.classList.add('md:flex');
 
       const primaryNav = [
-        { id: 'home', match: ['home'], label: 'Home', icon: Icons.home },
-        { id: 'mood-checkin', match: ['mood-checkin', 'mood-history'], label: 'Mood', icon: Icons.mood },
-        { id: 'journal-history', match: ['journal-history', 'journal-editor'], label: 'Journal', icon: Icons.journal },
-        { id: 'relax-library', match: ['relax-library', 'breathing-session'], label: 'Relax', icon: Icons.relax },
+        { id: 'home', match: ['home'], label: 'Beranda', icon: Icons.home },
+        { id: 'mood-checkin', match: ['mood-checkin', 'mood-history'], label: 'Suasana Hati', icon: Icons.mood },
+        { id: 'journal-history', match: ['journal-history', 'journal-editor'], label: 'Jurnal', icon: Icons.journal },
+        { id: 'relax-library', match: ['relax-library', 'breathing-session'], label: 'Relaksasi', icon: Icons.relax },
       ];
 
       const supportNav = [
-        { id: 'education', match: ['education', 'article-detail', 'saved-articles'], label: 'Explore & Reads', icon: Icons.compass },
-        { id: 'professionals', match: ['professionals', 'professional-profile', 'booking-slot', 'booking-review', 'booking-success'], label: 'Consultations', icon: Icons.heartHand },
-        { id: 'appointments', match: ['appointments'], label: 'Appointments', icon: Icons.calendar },
-        { id: 'reminders', match: ['reminders'], label: 'Reminders', icon: Icons.bell },
+        { id: 'education', match: ['education', 'article-detail', 'saved-articles'], label: 'Jelajah & Bacaan', icon: Icons.compass },
+        { id: 'professionals', match: ['professionals', 'professional-profile', 'booking-slot', 'booking-review', 'booking-success'], label: 'Konsultasi', icon: Icons.heartHand },
+        { id: 'appointments', match: ['appointments'], label: 'Jadwal Saya', icon: Icons.calendar },
+        { id: 'reminders', match: ['reminders'], label: 'Pengingat', icon: Icons.bell },
       ];
 
       const renderGroup = (title, items) => `
@@ -2827,7 +2831,7 @@
         </div>
       `;
 
-      navList.innerHTML = renderGroup('Daily Space', primaryNav) + renderGroup('Support & Tools', supportNav);
+      navList.innerHTML = renderGroup('Ruang Harian', primaryNav) + renderGroup('Dukungan & Alat', supportNav);
 
       const profileActive = ['profile', 'privacy', 'plans'].includes(state.screen);
       userFooter.innerHTML = `
@@ -2837,7 +2841,7 @@
           </div>
           <div class="flex-1 min-w-0">
             <div class="text-xs font-bold text-sage-900 truncate">${state.user.name}</div>
-            <div class="text-[11px] text-sage-600 font-medium">${state.user.plan} plan</div>
+            <div class="text-[11px] text-sage-600 font-medium">Paket ${state.user.plan}</div>
           </div>
           <span class="text-slate-400">${Icons.chevronRight}</span>
         </button>
@@ -2856,11 +2860,11 @@
       navEl.classList.remove('hidden');
 
       const tabs = [
-        { id: 'home', target: 'home', label: 'Home', icon: Icons.home },
+        { id: 'home', target: 'home', label: 'Beranda', icon: Icons.home },
         { id: 'mood', target: 'mood-checkin', label: 'Mood', icon: Icons.mood },
-        { id: 'journal', target: 'journal-history', label: 'Journal', icon: Icons.journal },
-        { id: 'relax', target: 'relax-library', label: 'Relax', icon: Icons.relax },
-        { id: 'profile', target: 'profile', label: 'Profile', icon: Icons.profile },
+        { id: 'journal', target: 'journal-history', label: 'Jurnal', icon: Icons.journal },
+        { id: 'relax', target: 'relax-library', label: 'Relaksasi', icon: Icons.relax },
+        { id: 'profile', target: 'profile', label: 'Profil', icon: Icons.profile },
       ];
 
       navEl.firstElementChild.innerHTML = tabs.map(t => {
